@@ -70,6 +70,10 @@ async function getJson(path) {
   const res = await fetch(storageUrl(path), { headers: auth() });
   if (res.status === 404) return null;
   const text = await res.text();
+  // Supabase Storage answers a missing file with HTTP 400 and a body such as
+  // {"statusCode":"404","error":"not_found","code":"NoSuchKey"}: treat it as
+  // "not saved yet" (first visit, before anyone saves the positions).
+  if (res.status === 400 && /not_found|NoSuchKey|"404"/.test(text)) return null;
   if (!res.ok) throw new Error(`Storage ${res.status}: ${text.slice(0, 200)}`);
   try {
     return text ? JSON.parse(text) : null;
