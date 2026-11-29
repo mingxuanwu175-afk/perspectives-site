@@ -3,11 +3,11 @@
  * Signed in (the account page links here): supabase.auth.updateUser changes the
  * password at once, then we go back to account.html?pw=1 for the confirmation.
  *
- * Signed out (the sign-in page's "forgot password" links here): the form posts
- * to /api/password, which sets the password for the account with that email.
- * No confirmation email is sent; knowing the registered address is the only
- * proof required. The three fields are kept in both modes so the page looks the
- * same either way.
+ * Signed out (the sign-in page's "forgot password" links here): we email a
+ * reset link (Supabase resetPasswordForEmail). The link proves the person owns
+ * the mailbox and brings them back here signed in, where they set the new
+ * password. (An earlier version set the password for any typed email with no
+ * proof, which let anyone take over any account, admins included.)
  */
 (function () {
   "use strict";
@@ -20,6 +20,7 @@
 
   var WORDS = {
     en: {
+      "cp.sendLink": "Email me a reset link", "cp.linkHint": "Enter the email you registered with. We will send you a link; open it to choose a new password.", "cp.linkSent": "Sent. Open the link in the email to choose a new password (check spam too).",
       "page.changePassword": "Change password | Perspectives",
       "cp.title": "Change password",
       "cp.hint": "Enter the email you registered with and choose a new password.",
@@ -37,6 +38,7 @@
       "cp.err.other": "Something went wrong. Please try again."
     },
     zh: {
+      "cp.sendLink": "发送重置链接", "cp.linkHint": "填写注册邮箱，我们会发一个链接，打开后设置新密码。", "cp.linkSent": "已发送。打开邮件里的链接设置新密码（也看看垃圾邮件）。",
       "page.changePassword": "修改密码 | Perspectives",
       "cp.title": "修改密码",
       "cp.hint": "填写注册邮箱并设置新密码。",
@@ -54,6 +56,7 @@
       "cp.err.other": "出了点问题，请再试一次。"
     },
     ja: {
+      "cp.sendLink": "リセット用リンクを送る", "cp.linkHint": "登録したメールアドレスを入力してください。リンクを送るので、開いて新しいパスワードを設定します。", "cp.linkSent": "送信しました。メールのリンクを開いてください（迷惑メールも確認）。",
       "page.changePassword": "パスワード変更 | Perspectives",
       "cp.title": "パスワードを変更",
       "cp.hint": "登録したメールアドレスを入力し、新しいパスワードを設定します。",
@@ -71,6 +74,7 @@
       "cp.err.other": "問題が起きました。もう一度お試しください。"
     },
     ko: {
+      "cp.sendLink": "재설정 링크 보내기", "cp.linkHint": "가입한 이메일을 입력하세요. 링크를 보내 드리면 열어서 새 비밀번호를 정합니다.", "cp.linkSent": "보냈습니다. 메일의 링크를 열어 새 비밀번호를 정하세요(스팸함도 확인).",
       "page.changePassword": "비밀번호 변경 | Perspectives",
       "cp.title": "비밀번호 변경",
       "cp.hint": "가입한 이메일 주소를 입력하고 새 비밀번호를 설정합니다.",
@@ -173,36 +177,20 @@
     var prefill = new URLSearchParams(location.search).get("email") || "";
     var form = el("form", { class: "c-form", novalidate: true }, [
       field("cp-email", "cp.email", { type: "email", autocomplete: "email", required: true, value: prefill }),
-      field("cp-pass", "cp.newPassword", { type: "password", autocomplete: "new-password", minlength: "8", required: true }),
-      field("cp-pass2", "cp.confirmPassword", { type: "password", autocomplete: "new-password", minlength: "8", required: true }),
       msg,
-      el("button", { type: "submit", class: "c-send", i18n: "cp.submit" })
+      el("button", { type: "submit", class: "c-send", i18n: "cp.sendLink" })
     ]);
     form.addEventListener("submit", function (e) {
       e.preventDefault();
       var email = val("cp-email");
       if (!email) return say(msg, "cp.err.email");
-      var p = document.getElementById("cp-pass").value;
-      if (p.length < MIN) return say(msg, "cp.err.short");
-      if (document.getElementById("cp-pass2").value !== p) return say(msg, "cp.err.match");
       busy(form, true);
-      fetch("/api/password", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email: email, password: p })
-      }).then(function (res) {
-        return res.json().catch(function () { return {}; }).then(function (data) {
-          busy(form, false);
-          if (!res.ok) return say(msg, data.key || "cp.err.other");
-          finishing = true;
-          location.replace("account.html?pw=1");
-        });
-      }).catch(function () {
+      sb.auth.resetPasswordForEmail(email, { redirectTo: location.origin + location.pathname }).then(function (r) {
         busy(form, false);
-        say(msg, "cp.err.other");
+        say(msg, r.error ? (/rate|too many|seconds/i.test(r.error.message) ? "cp.err.rate" : "cp.err.other") : "cp.linkSent");
       });
     });
-    put(el("h2", { i18n: "cp.title" }), el("p", { class: "c-hint", i18n: "cp.hint" }), form);
+    put(el("h2", { i18n: "cp.title" }), el("p", { class: "c-hint", i18n: "cp.linkHint" }), form);
   }
 
   function render() {
