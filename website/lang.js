@@ -38,6 +38,7 @@
       "page.join_us": "Join Us | Perspectives",
       "page.article": "Article | Perspectives",
       "page.about": "About | Perspectives",
+      "page.privacy": "Privacy | Perspectives",
       "page.contribution": "Contribution | Perspectives",
       btnText: "Language"
     },
@@ -62,6 +63,7 @@
       "page.join_us": "加入我们 | Perspectives",
       "page.article": "文章 | Perspectives",
       "page.about": "关于我们 | Perspectives",
+      "page.privacy": "隐私 | Perspectives",
       "page.contribution": "投稿 | Perspectives",
       btnText: "语言"
     },
@@ -86,6 +88,7 @@
       "page.join_us": "参加する | Perspectives",
       "page.article": "記事 | Perspectives",
       "page.about": "私たちについて | Perspectives",
+      "page.privacy": "プライバシー | Perspectives",
       "page.contribution": "投稿 | Perspectives",
       btnText: "言語"
     },
@@ -110,6 +113,7 @@
       "page.join_us": "참여하기 | Perspectives",
       "page.article": "기사 | Perspectives",
       "page.about": "소개 | Perspectives",
+      "page.privacy": "개인정보 | Perspectives",
       "page.contribution": "투고 | Perspectives",
       btnText: "언어"
     }
@@ -190,6 +194,12 @@
       if (!phKey) continue;
       var phText = textFor(lang, phKey, null);
       if (phText !== null && phText !== undefined) holders[j].setAttribute("placeholder", phText);
+    }
+
+    // 隐私说明有独立的中文页：中文时页脚链接指向 privacy-zh.html，其余语言回英文页
+    var privacyLinks = document.querySelectorAll('a[data-i18n="footer.privacy"]');
+    for (var k = 0; k < privacyLinks.length; k++) {
+      privacyLinks[k].setAttribute("href", lang === "zh" ? "privacy-zh.html" : "privacy.html");
     }
 
     // 告诉浏览器和读屏软件当前语言

@@ -64,3 +64,17 @@
 #account .a-subs a { color: var(--oxblood); font-weight: 600; overflow-wrap: anywhere; }
 .a-subs .c-hint { grid-column: 1 / -1; }
 .a-name { margin: 28px 0 20px; }
+
+/* "Change password" on the account page is a link that borrows the ghost
+   button's look, so it matches "Save" and "Sign out" beside it. */
+a.c-ghost { display: inline-block; text-align: center; text-decoration: none; }
+a.c-ghost:hover { background: #F1ECE2; }
+
+/* change_password.html: the same card as #account, built by js/change-password.js. */
+#change-password { width: min(360px, 100vw - 40px); box-sizing: border-box; padding: 40px 20px 64px; text-align: left; align-self: start; }
+#change-password h2 { font-size: 1.6rem; margin: 0 0 16px; }
+#change-password .c-field label, #change-password .c-field input { line-height: 1.5; }
+#change-password .c-send { min-width: 180px; }
+#change-password .c-hint { margin: 0 0 20px; }
+#change-password .c-notice { margin: 20px 0 0; }
+#change-password input[readonly] { background: #F1ECE2; color: var(--muted); }

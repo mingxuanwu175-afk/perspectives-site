@@ -28,7 +28,8 @@
       "page.account": "Account | Perspectives",
       "ac.signin": "Sign in", "ac.signup": "Create an account", "ac.reset": "Choose a new password",
       "ac.email": "Email", "ac.password": "Password", "ac.newPassword": "New password (8+ characters)",
-      "ac.username": "Name or pen name", "ac.signinBtn": "Sign in", "ac.signupBtn": "Create account", "ac.saveBtn": "Save",
+      "ac.username": "Name or pen name", "ac.confirmPassword": "Confirm password",
+      "ac.signinBtn": "Sign in", "ac.signupBtn": "Create account", "ac.saveBtn": "Save", "ac.changePassword": "Change password",
       "ac.tabSignup": "Register", "ac.tabSignin": "Sign in",
       "ac.link": "Email me a sign-in link instead (no password)", "ac.forgot": "Forgot your password?",
       "ac.linkSent": "Check your email: we sent you a sign-in link. Open it on this device.",
@@ -39,7 +40,8 @@
       "ac.needEmail": "Please give your email address.",
       "ac.hello": "Hello", "ac.mine": "My submissions", "ac.none": "You have not submitted anything with this account yet.",
       "ac.submit": "Submit your work", "ac.review": "Open the review dashboard", "ac.signout": "Sign out",
-      "ac.nameLabel": "Name shown to the editors", "ac.saved": "Saved", "ac.passwordSaved": "Password changed. You are signed in.",
+      "ac.nameLabel": "Edit nickname", "ac.saved": "Saved", "ac.passwordSaved": "Password changed successfully.", "ac.passwordChanged": "Password changed. Sign in with your new password.",
+      "ac.err.match": "Passwords do not match.",
       "ac.err.confirm": "Your email is not confirmed yet. Open the link we emailed you, then sign in.",
       "ac.err.login": "Wrong email or password.",
       "ac.err.exists": "This email already has an account. Sign in instead.",
@@ -51,7 +53,8 @@
       "page.account": "账号 | Perspectives",
       "ac.signin": "登录", "ac.signup": "注册账号", "ac.reset": "设置新密码",
       "ac.email": "邮箱", "ac.password": "密码", "ac.newPassword": "新密码（至少 8 位）",
-      "ac.username": "姓名或笔名", "ac.signinBtn": "登录", "ac.signupBtn": "注册", "ac.saveBtn": "保存",
+      "ac.username": "姓名或笔名", "ac.confirmPassword": "再次输入密码",
+      "ac.signinBtn": "登录", "ac.signupBtn": "注册", "ac.saveBtn": "保存", "ac.changePassword": "修改密码",
       "ac.tabSignup": "注册", "ac.tabSignin": "登录",
       "ac.link": "改用邮箱登录链接（不用密码）", "ac.forgot": "忘记密码？",
       "ac.linkSent": "请查看邮箱：登录链接已发出，在这台设备上打开。",
@@ -62,7 +65,8 @@
       "ac.needEmail": "请填写邮箱。",
       "ac.hello": "你好", "ac.mine": "我的投稿", "ac.none": "这个账号还没有投过稿。",
       "ac.submit": "去投稿", "ac.review": "打开审稿后台", "ac.signout": "退出登录",
-      "ac.nameLabel": "编辑看到的名字", "ac.saved": "已保存", "ac.passwordSaved": "密码已修改，你已登录。",
+      "ac.nameLabel": "编辑昵称", "ac.saved": "已保存", "ac.passwordSaved": "密码修改成功。", "ac.passwordChanged": "密码修改成功，请用新密码登录。",
+      "ac.err.match": "两次输入密码必须相同",
       "ac.err.confirm": "邮箱还没验证。请打开邮件里的链接，然后再登录。",
       "ac.err.login": "邮箱或密码不对。",
       "ac.err.exists": "这个邮箱已经注册过了，请直接登录。",
@@ -74,7 +78,8 @@
       "page.account": "アカウント | Perspectives",
       "ac.signin": "ログイン", "ac.signup": "アカウントを作成", "ac.reset": "新しいパスワード",
       "ac.email": "メールアドレス", "ac.password": "パスワード", "ac.newPassword": "新しいパスワード（8文字以上）",
-      "ac.username": "名前またはペンネーム", "ac.signinBtn": "ログイン", "ac.signupBtn": "作成する", "ac.saveBtn": "保存",
+      "ac.username": "名前またはペンネーム", "ac.confirmPassword": "パスワード（確認）",
+      "ac.signinBtn": "ログイン", "ac.signupBtn": "作成する", "ac.saveBtn": "保存", "ac.changePassword": "パスワードを変更",
       "ac.tabSignup": "新規登録", "ac.tabSignin": "ログイン",
       "ac.link": "パスワードなしでメールのリンクからログイン", "ac.forgot": "パスワードを忘れた場合",
       "ac.linkSent": "メールを確認してください。ログイン用のリンクを送りました。この端末で開いてください。",
@@ -85,7 +90,8 @@
       "ac.needEmail": "メールアドレスを入力してください。",
       "ac.hello": "こんにちは", "ac.mine": "自分の投稿", "ac.none": "このアカウントからの投稿はまだありません。",
       "ac.submit": "作品を投稿する", "ac.review": "審査ページを開く", "ac.signout": "ログアウト",
-      "ac.nameLabel": "編集部に表示される名前", "ac.saved": "保存しました", "ac.passwordSaved": "パスワードを変更しました。ログイン済みです。",
+      "ac.nameLabel": "ニックネームを編集", "ac.saved": "保存しました", "ac.passwordSaved": "パスワードを変更しました。", "ac.passwordChanged": "パスワードを変更しました。新しいパスワードでログインしてください。",
+      "ac.err.match": "パスワードが一致しません。",
       "ac.err.confirm": "メールアドレスがまだ確認されていません。メールのリンクを開いてからログインしてください。",
       "ac.err.login": "メールアドレスかパスワードが違います。",
       "ac.err.exists": "このメールアドレスはすでに登録されています。ログインしてください。",
@@ -97,7 +103,8 @@
       "page.account": "계정 | Perspectives",
       "ac.signin": "로그인", "ac.signup": "계정 만들기", "ac.reset": "새 비밀번호 설정",
       "ac.email": "이메일", "ac.password": "비밀번호", "ac.newPassword": "새 비밀번호 (8자 이상)",
-      "ac.username": "이름 또는 필명", "ac.signinBtn": "로그인", "ac.signupBtn": "계정 만들기", "ac.saveBtn": "저장",
+      "ac.username": "이름 또는 필명", "ac.confirmPassword": "비밀번호 확인",
+      "ac.signinBtn": "로그인", "ac.signupBtn": "계정 만들기", "ac.saveBtn": "저장", "ac.changePassword": "비밀번호 변경",
       "ac.tabSignup": "회원가입", "ac.tabSignin": "로그인",
       "ac.link": "비밀번호 없이 이메일 링크로 로그인", "ac.forgot": "비밀번호를 잊으셨나요?",
       "ac.linkSent": "이메일을 확인해 주세요. 로그인 링크를 보냈습니다. 이 기기에서 열어 주세요.",
@@ -108,7 +115,8 @@
       "ac.needEmail": "이메일을 입력해 주세요.",
       "ac.hello": "안녕하세요", "ac.mine": "내 투고", "ac.none": "이 계정으로 보낸 투고가 아직 없습니다.",
       "ac.submit": "작품 투고하기", "ac.review": "검토 페이지 열기", "ac.signout": "로그아웃",
-      "ac.nameLabel": "편집부에 보이는 이름", "ac.saved": "저장됨", "ac.passwordSaved": "비밀번호를 바꿨습니다. 로그인되어 있습니다.",
+      "ac.nameLabel": "닉네임 편집", "ac.saved": "저장됨", "ac.passwordSaved": "비밀번호가 변경되었습니다.", "ac.passwordChanged": "비밀번호를 변경했습니다. 새 비밀번호로 로그인해 주세요.",
+      "ac.err.match": "비밀번호가 일치하지 않습니다.",
       "ac.err.confirm": "이메일 인증이 아직 안 됐습니다. 이메일의 링크를 연 다음 로그인해 주세요.",
       "ac.err.login": "이메일 또는 비밀번호가 맞지 않습니다.",
       "ac.err.exists": "이미 가입된 이메일입니다. 로그인해 주세요.",
@@ -249,11 +257,12 @@
 
   function signinView(note) {
     var msg = el("p", { class: "c-error", role: "alert" });
-    var forgot = el("button", { type: "button", class: "a-link", i18n: "ac.forgot", on: { click: function () {
-      if (!val("ac-email")) return say(msg, "ac.needEmail");
-      sb.auth.resetPasswordForEmail(val("ac-email"), { redirectTo: HERE }).then(function (r) {
-        say(msg, r.error ? errKey(r.error) : "ac.resetSent");
-      });
+    var forgot = el("a", { class: "a-link", href: "change_password.html", i18n: "ac.forgot", on: { click: function (e) {
+      // Carry the typed address along so the change-password page can prefill it.
+      var email = val("ac-email");
+      if (!email) return;
+      e.preventDefault();
+      location.href = "change_password.html?email=" + encodeURIComponent(email);
     } } });
     var link = el("button", { type: "button", class: "a-link", i18n: "ac.link", on: { click: function () {
       if (!val("ac-email")) return say(msg, "ac.needEmail");
@@ -291,6 +300,7 @@
     var form = el("form", { class: "c-form", novalidate: true }, [
       field("ac-email", "ac.email", { type: "email", autocomplete: "email", required: true }),
       field("ac-pass", "ac.newPassword", { type: "password", autocomplete: "new-password", minlength: "8", required: true }),
+      field("ac-pass2", "ac.confirmPassword", { type: "password", autocomplete: "new-password", minlength: "8", required: true }),
       field("ac-name", "ac.username", { maxlength: "40", autocomplete: "nickname" }),
       msg,
       el("button", { type: "submit", class: "c-send", i18n: "ac.signupBtn" })
@@ -298,10 +308,12 @@
     form.addEventListener("submit", function (e) {
       e.preventDefault();
       if (!val("ac-email")) return say(msg, "ac.needEmail");
-      if (document.getElementById("ac-pass").value.length < 8) return say(msg, "ac.err.short");
+      var p = document.getElementById("ac-pass").value;
+      if (p.length < 8) return say(msg, "ac.err.short");
+      if (document.getElementById("ac-pass2").value !== p) return say(msg, "ac.err.match");
       busy(form, true);
       sb.auth.signUp({
-        email: val("ac-email"), password: document.getElementById("ac-pass").value,
+        email: val("ac-email"), password: p,
         options: { data: { username: val("ac-name") }, emailRedirectTo: HERE }
       }).then(function (r) {
         busy(form, false);
@@ -392,6 +404,7 @@
         (prof.role === "editor" || prof.role === "admin") ? el("p", {}, [el("a", { class: "c-link", href: "review.html", i18n: "ac.review" })]) : null,
         el("div", { class: "c-field a-name" }, [el("label", { for: "ac-uname", i18n: "ac.nameLabel" }),
           el("div", { class: "c-linkrow" }, [name, saveName]), saved]),
+        el("p", { class: "a-more" }, [el("a", { class: "c-ghost", href: "change_password.html", i18n: "ac.changePassword" })]),
         el("button", { type: "button", class: "c-ghost", i18n: "ac.signout", on: { click: function () {
           sb.auth.signOut().then(function () { location.href = HERE; });
         } } })
@@ -402,12 +415,21 @@
   /* ---------------- start ---------------- */
 
   var recovering = /type=recovery/.test(location.hash);
+  // change_password.html sends the reader back with ?pw=1, so the account page
+  // can confirm the new password once and then drop the parameter.
+  var PW = new URLSearchParams(location.search).get("pw") === "1";
   sb.auth.onAuthStateChange(function (event) { if (event === "PASSWORD_RECOVERY") recovering = true; });
   sb.auth.getSession().then(function (r) {
     var s = r.data && r.data.session;
     if (location.hash) history.replaceState(null, "", location.pathname + location.search);
+    if (PW) {
+      var u = new URL(location.href);
+      u.searchParams.delete("pw");
+      history.replaceState(null, "", u.pathname + (u.search || ""));
+    }
     if (s && recovering) return resetView();
-    if (s) return afterAuth(s.user);
+    if (s) return afterAuth(s.user, PW ? "ac.passwordSaved" : undefined);
+    if (PW) return signinView("ac.passwordChanged");
     signinView(NEXT ? (/^manage\.html/.test(NEXT) ? "ac.toManage" : "ac.toSubmit") : undefined);
   });
 })();

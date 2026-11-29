@@ -22,6 +22,8 @@
   var STRINGS = {
     en: {
       "mg.title": "Manage | Perspectives",
+      "mg.tabRecruitment": "Join applications",
+      "mg.recUnavailable": "The recruitment tools could not be loaded. Reload the page and try again.",
       "mg.heading": "People and roles",
       "mg.hint": "Everyone starts as a reader. Editors see submissions, change their status and download the files; admins can also change roles.",
       "mg.colEmail": "Email",
@@ -43,6 +45,8 @@
     },
     zh: {
       "mg.title": "管理 | Perspectives",
+      "mg.tabRecruitment": "申请加入成员",
+      "mg.recUnavailable": "招募工具未能加载。请刷新页面后重试。",
       "mg.heading": "成员与角色",
       "mg.hint": "每个人默认都是读者。编辑可以查看投稿、修改状态并下载文件；管理员还可以调整角色。",
       "mg.colEmail": "邮箱",
@@ -64,6 +68,8 @@
     },
     ja: {
       "mg.title": "管理 | Perspectives",
+      "mg.tabRecruitment": "参加応募",
+      "mg.recUnavailable": "募集ツールを読み込めませんでした。ページを再読み込みしてください。",
       "mg.heading": "メンバーと役割",
       "mg.hint": "全員が最初は読者です。編集者は投稿の閲覧・ステータス変更・ファイルのダウンロードができ、管理者は役割も変更できます。",
       "mg.colEmail": "メールアドレス",
@@ -85,6 +91,8 @@
     },
     ko: {
       "mg.title": "관리 | Perspectives",
+      "mg.tabRecruitment": "참여 지원",
+      "mg.recUnavailable": "채용 도구를 불러오지 못했습니다. 페이지를 새로고침한 뒤 다시 시도해 주세요.",
       "mg.heading": "멤버와 역할",
       "mg.hint": "모든 사용자는 독자로 시작합니다. 편집자는 투고를 보고 상태를 바꾸며 파일을 내려받을 수 있고, 관리자는 역할도 바꿀 수 있습니다.",
       "mg.colEmail": "이메일",
@@ -251,13 +259,24 @@
     ]);
   }
 
-  // Tabs: Articles (editors and admins), People and roles (admins only).
+  // Tabs: Articles; People (admins only); Join applications (editors and admins).
   var ART = window.PerspectivesArticlesAdmin;
   var artNode = document.createElement("div");
   var artMounted = false;
+  var REC = window.PerspectivesRecruitmentAdmin;
+  var recNode = document.createElement("div");
+  var recMounted = false;
+
+  function getToken() {
+    return sb.auth.getSession().then(function (res) {
+      return res && res.data && res.data.session ? res.data.session.access_token : "";
+    });
+  }
+
   function tabsBar() {
     var tabs = [["articles", "mg.tabArticles"]];
     if (state.role === "admin") tabs.push(["people", "mg.tabPeople"]);
+    tabs.push(["recruitment", "mg.tabRecruitment"]);
     return el("div", { class: "r-tabs" }, tabs.map(function (tb) {
       return el("button", { type: "button", class: "r-tab" + (state.tab === tb[0] ? " is-on" : ""), text: t(tb[1]), on: { click: function () {
         state.tab = tb[0]; render();
@@ -269,6 +288,20 @@
     header();
     if (state.tab === "people" && state.role === "admin") {
       app.replaceChildren(tabsBar(), rolesView());
+      return;
+    }
+    if (state.tab === "recruitment") {
+      app.replaceChildren(tabsBar(), recNode);
+      if (!REC) {
+        recNode.replaceChildren(el("p", { class: "r-error", role: "alert", text: t("mg.recUnavailable") }));
+        return;
+      }
+      if (!recMounted) {
+        recMounted = true;
+        REC.mount(recNode, { t: t, el: el, when: when, lang: lang, token: getToken });
+      } else {
+        REC.repaint();
+      }
       return;
     }
     app.replaceChildren(tabsBar(), artNode);
@@ -312,7 +345,7 @@
 
   /* 语言切换：整页重绘，搜索框中已输入的内容保留 */
   document.addEventListener("languagechange", function () {
-    if (state.people) render();
+    if (state.user) render();
   });
 
   if (I18N && I18N.setLanguage) I18N.setLanguage(I18N.current || "en");

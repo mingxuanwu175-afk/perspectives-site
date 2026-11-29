@@ -2,8 +2,14 @@
   "use strict";
 
   var global = window;
-  var page = document.documentElement.getAttribute("data-page-lang");
+  var root = document.documentElement;
+  var page = root.getAttribute("data-page-lang");
   if (page !== "en" && page !== "zh") return;
+
+  // 每个双语页面把自己的目标文件名写在 <html data-lang-zh="…" data-lang-en="…"> 上。
+  // 没写的页面（about.html / about-zh.html）回落到原来那一对，行为保持不变。
+  var zhFile = root.getAttribute("data-lang-zh") || "about-zh.html";
+  var enFile = root.getAttribute("data-lang-en") || "about.html";
 
   function go(file) {
     var here = global.location.pathname.split("/").pop();
@@ -16,11 +22,11 @@
   document.addEventListener("languagechange", function (event) {
     var lang = event && event.detail && event.detail.lang;
     if (!lang) return;
-    if (page === "en" && lang === "zh") go("about-zh.html");
-    else if (page === "zh" && lang !== "zh") go("about.html");
+    if (page === "en" && lang === "zh") go(zhFile);
+    else if (page === "zh" && lang !== "zh") go(enFile);
   });
 
   // A returning visitor whose saved language is Chinese should land on the
-  // Chinese edition even when about.html was opened directly.
-  if (page === "en" && document.documentElement.lang === "zh") go("about-zh.html");
+  // Chinese edition even when the English page was opened directly.
+  if (page === "en" && root.lang === "zh") go(zhFile);
 })(window);

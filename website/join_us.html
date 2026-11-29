@@ -5,11 +5,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title data-i18n="page.join_us">Join Us | Perspectives</title>
-<meta name="description" content="students write, students read">
+<meta id="joinMeta" name="description" content="Join Perspectives, a student-run magazine: see the open roles, how to write your application, and send a short one.">
 <meta name="theme-color" content="#FFFFFF">
 <link rel="icon" type="image/png" sizes="32x32" href="img/logo/favicon_32.png">
 <link rel="apple-touch-icon" href="img/logo/favicon_180.png">
 <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/join.css">
 </head>
 
 <body>
@@ -41,8 +42,122 @@
 <script src="lang.js"></script>
 
 <!-- 主体部分 -->
-<main>
+<main class="join-main">
+  <div class="join-wrap">
+    <aside class="join-intro" aria-labelledby="joinTitle">
+      <p class="join-kicker" data-join="join.kicker">Join the magazine</p>
+      <h1 class="join-title" id="joinTitle" data-join="join.title">Join Us</h1>
+      <p class="join-lead" data-join="join.lead">Perspectives is written, edited, and designed by students. If you have been reading us and thinking about the magazine we could be, come and help make it.</p>
 
+      <div class="join-notes">
+        <section class="join-note">
+          <h3 data-join="join.note1Title">Who we are looking for</h3>
+          <p data-join="join.note1Body">Students who read closely, argue kindly, and want to make something worth keeping: writers, editors, designers, photographers, and people who are simply curious.</p>
+        </section>
+        <section class="join-note">
+          <h3 data-join="join.note2Title">How to write your application</h3>
+          <p data-join="join.note2Body">Two administrators read every application in full. We care less about a perfect CV than about what you noticed, what you want to write about, and how you say it.</p>
+        </section>
+      </div>
+
+    </aside>
+
+    <section class="join-panel" id="joinPanel" aria-labelledby="joinFormTitle">
+      <div class="join-panel__head" id="joinPanelHead">
+        <h2 id="joinFormTitle" data-join="join.formTitle">Apply to join</h2>
+        <p data-join="join.formLead">A few short answers. We read every one ourselves.</p>
+      </div>
+
+      <form class="c-form join-form" id="joinForm" novalidate aria-labelledby="joinFormTitle">
+        <div class="join-field">
+          <label class="join-label" for="join-name"><span data-join="join.name">What should we call you?</span> <span class="join-req" aria-hidden="true">*</span></label>
+          <p class="join-hint" id="join-name-hint" data-join="join.nameHint">A name or a pen name — whatever you would like us to use.</p>
+          <input id="join-name" name="name" type="text" autocomplete="name" maxlength="80" required placeholder="Your name, or what you like to be called" data-join-ph="join.namePh" aria-describedby="join-name-hint join-name-err">
+          <p class="c-error join-err" id="join-name-err"></p>
+        </div>
+
+        <div class="join-field">
+          <label class="join-label" for="join-email"><span data-join="join.email">Email</span> <span class="join-req" aria-hidden="true">*</span></label>
+          <p class="join-hint" id="join-email-hint" data-join="join.emailHint">We write back here.</p>
+          <input id="join-email" name="email" type="email" autocomplete="email" inputmode="email" maxlength="120" required placeholder="you@example.com" aria-describedby="join-email-hint join-email-err">
+          <p class="c-error join-err" id="join-email-err"></p>
+        </div>
+
+        <div class="join-field">
+          <label class="join-label" for="join-channel"><span data-join="join.contact">Other contact</span> <span class="join-optional" data-join="join.optional">optional</span></label>
+          <select id="join-channel" name="contact_channel" autocomplete="off">
+            <option value="" data-join="join.channelPick">Choose a platform (optional)</option>
+            <option value="wechat" data-join="join.ch.wechat">WeChat</option>
+            <option value="xiaohongshu" data-join="join.ch.xiaohongshu">Xiaohongshu</option>
+            <option value="instagram" data-join="join.ch.instagram">Instagram</option>
+            <option value="whatsapp" data-join="join.ch.whatsapp">WhatsApp</option>
+          </select>
+          <div class="join-contact-row" id="join-contact-row" hidden>
+            <select id="join-dial" aria-label="Country code"></select>
+            <input id="join-contact" name="contact" type="text" autocomplete="off" maxlength="120" aria-describedby="join-contact-err">
+          </div>
+          <p class="c-error join-err" id="join-contact-err"></p>
+        </div>
+
+        <div class="join-field">
+          <label class="join-label" for="join-position"><span data-join="join.position">Position</span> <span class="join-req" aria-hidden="true">*</span></label>
+          <p class="join-hint" id="join-position-hint" data-join="join.positionHint">The open roles are set by the editors and change through the year.</p>
+          <select id="join-position" name="position_id" required aria-describedby="join-position-hint join-position-err" disabled>
+            <option value="" disabled selected data-join="join.positionLoading">Loading positions…</option>
+          </select>
+          <p class="c-error join-err" id="join-position-err"></p>
+        </div>
+
+        <div class="join-field">
+          <label class="join-label" for="join-intro"><span data-join="join.intro">About you</span> <span class="join-req" aria-hidden="true">*</span></label>
+          <p class="join-hint" id="join-intro-hint" data-join="join.introHint">Up to 1000 words.</p>
+          <textarea id="join-intro" name="intro" rows="5" maxlength="1000" required placeholder="What do you read, make, or care about? A few sentences is enough." data-join-ph="join.introPh" aria-describedby="join-intro-hint join-intro-err"></textarea>
+          <div class="join-fieldfoot"><span class="join-count" id="joinIntroCount" aria-hidden="true">0 / 1000 words</span></div>
+          <p class="c-error join-err" id="join-intro-err"></p>
+        </div>
+
+        <div class="join-field">
+          <label class="join-label" for="join-reason"><span data-join="join.reason">Why this position</span> <span class="join-req" aria-hidden="true">*</span></label>
+          <p class="join-hint" id="join-reason-hint" data-join="join.reasonHint">Up to 1000 words.</p>
+          <textarea id="join-reason" name="reason" rows="5" maxlength="1000" required placeholder="Why this role?" data-join-ph="join.reasonPh" aria-describedby="join-reason-hint join-reason-err"></textarea>
+          <div class="join-fieldfoot"><span class="join-count" id="joinReasonCount" aria-hidden="true">0 / 1000 words</span></div>
+          <p class="c-error join-err" id="join-reason-err"></p>
+        </div>
+
+        <div class="c-consent join-consent">
+          <input type="checkbox" id="join-consent" name="consent" required aria-describedby="join-consent-err">
+          <div>
+            <label class="join-consent__text" for="join-consent"><span data-join="join.consentA">I confirm the information above is true, accept the </span><a href="privacy.html" target="_blank" rel="noopener" data-join="join.consentLink">privacy policy</a><span data-join="join.consentB">, and allow Perspectives to read what I have written.</span></label>
+            <p class="c-error join-err" id="join-consent-err" role="alert"></p>
+          </div>
+        </div>
+
+        <div class="join-alert" id="joinAlert" role="alert" tabindex="-1" hidden></div>
+
+        <div class="join-sendrow">
+          <button class="c-send join-send" id="joinSubmit" type="submit" disabled><span data-join="join.submit">Send application</span></button>
+          <p class="join-sendnote" data-join="join.sendNote">Your details are read by the administrators only.</p>
+        </div>
+      </form>
+
+      <div class="join-empty" id="joinEmpty" hidden>
+        <h2 id="joinEmptyTitle">No positions are open right now</h2>
+        <p id="joinEmptyBody">Recruitment pauses between issues. In the meantime, you are very welcome to send us writing, art, or photography.</p>
+        <p class="join-empty__actions" id="joinEmptyLinkRow"><a class="join-link" href="contribution.html" data-join="join.emptyLink">Go to submissions</a></p>
+        <button class="join-btn-line" id="joinRetry" type="button" data-join="join.retry" hidden>Try again</button>
+      </div>
+
+      <div class="join-success" id="joinSuccess" tabindex="-1" hidden>
+        <p class="join-success__kicker" data-join="join.successKicker">Thank you</p>
+        <h2 data-join="join.successTitle">Application received</h2>
+        <p data-join="join.successBody">An editor will read this properly, and we will write back to the email you gave us. In the meantime, thank you for taking the time.</p>
+        <div class="join-success__actions">
+          <a class="join-btn-solid" href="index.html" data-join="join.successHome">Back to home</a>
+          <button class="join-btn-line" id="joinAgain" type="button" data-join="join.successAgain">Fill in another</button>
+        </div>
+      </div>
+    </section>
+  </div>
 </main>
 
 <!-- 底栏 -->
@@ -60,6 +175,8 @@
 </footer>
 <script src="js/auth-nav.js"></script>
 <script src="js/nav.js"></script>
+<script src="js/recruitment-client.js"></script>
+<script src="js/join.js"></script>
 </body>
 
 </html>
