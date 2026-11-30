@@ -19,7 +19,7 @@
   // Whole issues as page-flip books (made on heyzine.com from the print PDF),
   // shown at read.html?flip=N. Add a line here for each new issue.
   var FLIPBOOKS = {
-    2: { url: "https://heyzine.com/flip-book/7ee98843fa.html", cover: "img/issue2-cover.jpg" }
+    2: { url: "https://heyzine.com/flip-book/cbea3fc6f5.html", cover: "img/issue2-cover.jpg" }
   };
   function flipHref(n) { return "read.html?flip=" + n; }
 
