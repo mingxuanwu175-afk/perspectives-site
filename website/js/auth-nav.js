@@ -21,7 +21,7 @@
   var ROLE_KEY = "perspectives:nav-role";
   // The public Supabase settings (the key is publishable by design; the same
   // pair is in review.js). Used only to ask for the signed-in reader's role.
-  var SUPABASE_URL = "https://itnylaavtwmhvzepmxrt.supabase.co";
+  var SUPABASE_URL = (/^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? "https://itnylaavtwmhvzepmxrt.supabase.co" : location.origin + "/sb");
   var SUPABASE_KEY = "sb_publishable_zrfDWNTiHJSEdaK4lxlo3Q_3vz08ZR_";
   var roles = {};   // profile id -> role, as read on this page
   var asking = {};  // ids whose role request is still in flight

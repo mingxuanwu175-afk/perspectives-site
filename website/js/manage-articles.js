@@ -257,7 +257,7 @@
     function pagePreviews(id, pdfFile) {
       var lib = window.pdfjsLib;
       if (!lib) return Promise.resolve([]);
-      lib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+      lib.GlobalWorkerOptions.workerSrc = "vendor/pdf-3.11.174.worker.min.js";
       var stamp = Date.now();
       return pdfFile.arrayBuffer().then(function (buf) {
         return lib.getDocument({ data: buf }).promise;

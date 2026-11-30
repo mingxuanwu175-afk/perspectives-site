@@ -13,8 +13,9 @@
   "use strict";
 
   var sb = window.supabase.createClient(
-    "https://itnylaavtwmhvzepmxrt.supabase.co",
-    "sb_publishable_zrfDWNTiHJSEdaK4lxlo3Q_3vz08ZR_" // public by design
+    (/^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? "https://itnylaavtwmhvzepmxrt.supabase.co" : location.origin + "/sb"),
+    "sb_publishable_zrfDWNTiHJSEdaK4lxlo3Q_3vz08ZR_", // public by design
+    { auth: { storageKey: "sb-itnylaavtwmhvzepmxrt-auth-token" } }
   );
   var MIN = 8;
 
