@@ -16,13 +16,20 @@
   var KEY = "sb_publishable_zrfDWNTiHJSEdaK4lxlo3Q_3vz08ZR_"; // public by design
   var I18N = window.PerspectivesI18N;
   var LOCALES = { en: "en-GB", zh: "zh-CN", ja: "ja-JP", ko: "ko-KR" };
+  // Whole issues as page-flip books (made on heyzine.com from the print PDF),
+  // shown at read.html?flip=N. Add a line here for each new issue.
+  var FLIPBOOKS = {
+    2: { url: "https://heyzine.com/flip-book/33a6f156e9.html", cover: "img/issue2-cover.jpg" }
+  };
+  function flipHref(n) { return "read.html?flip=" + n; }
+
   var FIELDS = "id,title,author_name,kind,issue,standfirst,cover_path,pdf_path,page_paths,featured,featured_rank,published_at";
 
   var WORDS = {
     en: {
       "ar.search": "Search", "ar.searchHint": "Title, author or words",
       "ar.secWriting": "Writing", "ar.secVisual": "Art & Photography", "ar.issues": "Issues", "ar.nArticles": "{n} pieces", "ar.stripText": "Students write, students read. Send us your writing, art or photos: every submission gets a reply.", "ar.submit": "Submit your work", "ar.joinTeam": "Join the team",
-      "ar.contents": "Contents", "ar.currentIssue": "Current issue",
+      "ar.flip": "Read the issue", "ar.flipTitle": "Issue {n}: read online", "ar.flipNote": "Turn the pages with the arrows, or swipe on a phone.", "ar.flipOpen": "Open full screen", "ar.contents": "Contents", "ar.currentIssue": "Current issue",
       "ar.featured": "Featured", "ar.prev": "Previous", "ar.next": "Next",
       "ar.articles": "Articles", "ar.latest": "Latest articles", "ar.all": "All articles",
       "ar.type": "Type", "ar.issue": "Issue", "ar.any": "All", "ar.issueN": "Issue {n}",
@@ -35,7 +42,7 @@
     zh: {
       "ar.search": "搜索", "ar.searchHint": "标题、作者或关键词",
       "ar.secWriting": "文字", "ar.secVisual": "绘画与摄影", "ar.issues": "往期", "ar.nArticles": "{n} 篇", "ar.stripText": "学生写，学生读。文章、画、摄影都可以投给我们，每一篇都会回复。", "ar.submit": "投稿", "ar.joinTeam": "加入我们",
-      "ar.contents": "目录", "ar.currentIssue": "本期",
+      "ar.flip": "翻页阅读", "ar.flipTitle": "第 {n} 期 在线翻页阅读", "ar.flipNote": "点两侧箭头翻页，手机上左右滑动。", "ar.flipOpen": "全屏打开", "ar.contents": "目录", "ar.currentIssue": "本期",
       "ar.featured": "精选", "ar.prev": "上一篇", "ar.next": "下一篇",
       "ar.articles": "文章", "ar.latest": "最新文章", "ar.all": "全部文章",
       "ar.type": "类型", "ar.issue": "期号", "ar.any": "全部", "ar.issueN": "第 {n} 期",
@@ -48,7 +55,7 @@
     ja: {
       "ar.search": "検索", "ar.searchHint": "題名・作者・言葉",
       "ar.secWriting": "文章", "ar.secVisual": "絵と写真", "ar.issues": "バックナンバー", "ar.nArticles": "{n}本", "ar.stripText": "学生が書き、学生が読む。文章・絵・写真を送ってください。すべての投稿に返事します。", "ar.submit": "投稿する", "ar.joinTeam": "チームに参加",
-      "ar.contents": "目次", "ar.currentIssue": "最新号",
+      "ar.flip": "ページをめくって読む", "ar.flipTitle": "第{n}号 オンラインで読む", "ar.flipNote": "矢印でページをめくります。スマホではスワイプしてください。", "ar.flipOpen": "全画面で開く", "ar.contents": "目次", "ar.currentIssue": "最新号",
       "ar.featured": "注目の記事", "ar.prev": "前へ", "ar.next": "次へ",
       "ar.articles": "記事", "ar.latest": "最新の記事", "ar.all": "すべての記事",
       "ar.type": "種類", "ar.issue": "号", "ar.any": "すべて", "ar.issueN": "第{n}号",
@@ -61,7 +68,7 @@
     ko: {
       "ar.search": "검색", "ar.searchHint": "제목, 작가 또는 단어",
       "ar.secWriting": "글", "ar.secVisual": "그림과 사진", "ar.issues": "지난 호", "ar.nArticles": "{n}편", "ar.stripText": "학생이 쓰고 학생이 읽습니다. 글, 그림, 사진을 보내 주세요. 모든 투고에 답합니다.", "ar.submit": "투고하기", "ar.joinTeam": "팀 합류",
-      "ar.contents": "목차", "ar.currentIssue": "이번 호",
+      "ar.flip": "넘겨 보기", "ar.flipTitle": "제{n}호 온라인으로 읽기", "ar.flipNote": "화살표로 페이지를 넘기세요. 휴대폰에서는 밀어서 넘깁니다.", "ar.flipOpen": "전체 화면으로 열기", "ar.contents": "목차", "ar.currentIssue": "이번 호",
       "ar.featured": "추천 기사", "ar.prev": "이전", "ar.next": "다음",
       "ar.articles": "기사", "ar.latest": "최신 기사", "ar.all": "전체 기사",
       "ar.type": "종류", "ar.issue": "호", "ar.any": "전체", "ar.issueN": "제{n}호",
@@ -241,7 +248,10 @@
   // a Contents button (to the Articles page filtered to that issue).
   function issueCard(no, a) {
     return el("li", { class: "nt-card nt-issue" }, [
-      el("a", { href: "article.html?issue=" + no, tabindex: "-1", "aria-hidden": "true" }, [cover(a, "nt-issue-img")]),
+      el("a", { href: FLIPBOOKS[no] ? flipHref(no) : "article.html?issue=" + no, tabindex: "-1", "aria-hidden": "true" }, [
+        FLIPBOOKS[no] ? el("img", { class: "nt-issue-img", src: FLIPBOOKS[no].cover, alt: "", loading: "lazy" }) : cover(a, "nt-issue-img")
+      ]),
+      FLIPBOOKS[no] ? el("a", { class: "nt-btn", href: flipHref(no), text: t("ar.flip") }) : null,
       el("a", { class: "nt-btn", href: "article.html?issue=" + no, text: t("ar.contents") }),
       el("p", { class: "ar-type" }, [el("b", { text: t("ar.currentIssue") }), el("span", { text: t("ar.issueN", { n: no }) })])
     ]);
@@ -306,7 +316,7 @@
 
   // "Collections": one entry per issue, words on the left, cover on the right.
   function issuesBlock(all) {
-    var nos = all.map(function (a) { return a.issue; }).filter(function (n, i, arr) { return n && arr.indexOf(n) === i; }).sort(function (x, y) { return y - x; });
+    var nos = all.map(function (a) { return a.issue; }).concat(Object.keys(FLIPBOOKS).map(Number)).filter(function (n, i, arr) { return n && arr.indexOf(n) === i; }).sort(function (x, y) { return y - x; });
     if (!nos.length) return [];
     return [secHead("ar.issues", "article.html"), el("ul", { class: "nt-coll" }, nos.map(function (n) {
       var inIssue = all.filter(function (a) { return a.issue === n; });
@@ -316,9 +326,11 @@
         el("div", {}, [
           el("h3", { class: "nt-card-title" }, [el("a", { href: "article.html?issue=" + n, text: t("ar.issueN", { n: n }) })]),
           el("p", { class: "nt-card-stand", text: inIssue.slice(0, 4).map(function (a) { return a.title; }).join(" · ") }),
-          el("p", { class: "ar-type" }, [el("b", { text: t("ar.nArticles", { n: inIssue.length }) }), el("span", { text: day(inIssue[0].published_at) })])
+          inIssue.length ? el("p", { class: "ar-type" }, [el("b", { text: t("ar.nArticles", { n: inIssue.length }) }), el("span", { text: day(inIssue[0].published_at) })]) : null,
+          FLIPBOOKS[n] ? el("p", {}, [el("a", { class: "nt-btn", href: flipHref(n), text: t("ar.flip") })]) : null
         ]),
-        pic ? el("a", { href: "article.html?issue=" + n, tabindex: "-1", "aria-hidden": "true" }, [cover(pic, "nt-coll-img")]) : null
+        FLIPBOOKS[n] ? el("a", { href: flipHref(n), tabindex: "-1", "aria-hidden": "true" }, [el("img", { class: "nt-coll-img", src: FLIPBOOKS[n].cover, alt: "", loading: "lazy" })])
+          : pic ? el("a", { href: "article.html?issue=" + n, tabindex: "-1", "aria-hidden": "true" }, [cover(pic, "nt-coll-img")]) : null
       ]);
     }))];
   }
@@ -348,11 +360,12 @@
       feat.forEach(function (a) { inLead[a.id] = 1; });
       var others = all.filter(function (a) { return !inLead[a.id]; });
 
-      var issueNo = all.reduce(function (m, a) { return Math.max(m, a.issue || 0); }, 0);
+      var issueNo = all.concat(Object.keys(FLIPBOOKS).map(function (k) { return { issue: +k }; }))
+        .reduce(function (m, a) { return Math.max(m, a.issue || 0); }, 0);
       // The issue's own cover art if there is one (a piece titled "...封面" or
       // "... cover"), otherwise the first piece of that issue with a picture.
       var inIssue = all.filter(function (a) { return a.issue === issueNo && a.cover_path; });
-      var issueCover = issueNo ? (inIssue.filter(function (a) { return /封面|cover/i.test(a.title); })[0] || inIssue[0]) : null;
+      var issueCover = issueNo ? (inIssue.filter(function (a) { return /封面|cover/i.test(a.title); })[0] || inIssue[0] || (FLIPBOOKS[issueNo] ? {} : null)) : null;
       var cards = others.slice(0, issueCover ? 4 : 5).map(card);
       if (issueCover) cards.push(issueCard(issueNo, issueCover));
 
@@ -401,7 +414,7 @@
     }
     function paint() {
       var kinds = ["writing", "art", "photo", "other"].filter(function (k) { return all.some(function (a) { return a.kind === k; }); });
-      var issues = all.map(function (a) { return a.issue; }).filter(function (n, i, arr) { return n && arr.indexOf(n) === i; }).sort(function (x, y) { return y - x; });
+      var issues = all.map(function (a) { return a.issue; }).concat(Object.keys(FLIPBOOKS).map(Number)).filter(function (n, i, arr) { return n && arr.indexOf(n) === i; }).sort(function (x, y) { return y - x; });
       var hits = all.filter(function (a) { return (!kind || a.kind === kind) && (!issue || String(a.issue) === issue) && matches(a); });
       var box = el("input", { id: "ar-f-q", type: "search", value: q, placeholder: t("ar.searchHint"), autocomplete: "off" });
       box.addEventListener("input", function () {
@@ -422,6 +435,7 @@
             return [String(n), t("ar.issueN", { n: n })];
           })), issue, function (v) { issue = v; paint(); }) : null
         ]),
+        issue && FLIPBOOKS[issue] ? el("p", { class: "ar-actions" }, [el("a", { class: "ar-btn", href: flipHref(issue), text: t("ar.flipTitle", { n: issue }) + " →" })]) : null,
         hits.length ? el("ul", { class: "ar-list" }, hits.map(row)) : el("p", { class: "ar-msg", text: t(all.length ? "ar.noMatch" : "ar.none") })
       );
     }
@@ -443,7 +457,35 @@
 
   /* ---------------- one article ---------------- */
 
+  function flip(root, n) {
+    var b = FLIPBOOKS[n];
+    function paint() {
+      document.title = t("ar.flipTitle", { n: n }) + " | Perspectives";
+      root.replaceChildren(
+        el("nav", { class: "ar-crumbs", "aria-label": "Breadcrumb" }, [
+          el("a", { href: "index.html", text: "Perspectives" }), " › ",
+          el("a", { href: "article.html", text: t("ar.articles") }), " › ",
+          el("a", { href: "article.html?issue=" + n, text: t("ar.issueN", { n: n }) })
+        ]),
+        el("article", { class: "ar-read" }, [
+          el("div", { class: "ar-read-head" }, [
+            el("h1", { class: "ar-read-title", text: t("ar.flipTitle", { n: n }) }),
+            el("p", { class: "ar-read-stand", text: t("ar.flipNote") }),
+            el("p", { class: "ar-actions" }, [el("a", { class: "ar-btn", href: b.url, target: "_blank", rel: "noopener", text: t("ar.flipOpen") })])
+          ]),
+          el("div", { class: "ar-flip" }, [
+            el("iframe", { src: b.url, title: t("ar.flipTitle", { n: n }), allowfullscreen: "", allow: "fullscreen", loading: "lazy" })
+          ])
+        ])
+      );
+    }
+    paint();
+    document.addEventListener("languagechange", paint);
+  }
+
   function read(root) {
+    var qf = new URLSearchParams(location.search).get("flip");
+    if (qf && FLIPBOOKS[qf]) return flip(root, qf);
     var id = new URLSearchParams(location.search).get("id") || "";
     if (!/^[0-9a-f-]{36}$/i.test(id)) return message(root, "ar.missing");
     var a = null;
