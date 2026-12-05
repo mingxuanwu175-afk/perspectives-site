@@ -12,6 +12,24 @@
 (function (global) {
   "use strict";
 
+  // 后端地址：生产站点用自家 /sb（vercel.json 把它重写到 Supabase），这样访客
+  // 只需要连一个域名；GitHub Pages 这类纯静态托管没有那条重写，/sb 会 404，
+  // 所以那里直接连 Supabase（它的公开 key 和 CORS 本来就允许浏览器直连）。
+  var SUPABASE_DIRECT = "https://itnylaavtwmhvzepmxrt.supabase.co";
+  function resolve(host) {
+    var onStaticHost = host === "" || /\.(github|gitlab|bitbucket)\.io$/i.test(host);
+    var direct = onStaticHost || /^(localhost|127\.0\.0\.1|\[::1\])$/.test(host);
+    return {
+      supabaseUrl: direct ? SUPABASE_DIRECT : global.location.origin + "/sb",
+      supabaseDirect: SUPABASE_DIRECT,
+      // 纯静态托管上，/api/* 这些 Node 函数不存在，只能读不能写。
+      staticHost: onStaticHost,
+      hasFunctions: !onStaticHost
+    };
+  }
+  global.PerspectivesEnv = resolve(global.location.hostname);
+  global.PerspectivesEnv.resolve = resolve;
+
   var DEFAULT_LANG = "en";          // 默认语言
   var STORAGE_KEY = "siteLang";     // localStorage 里记住选择的键
 

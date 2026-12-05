@@ -156,6 +156,7 @@
 .ar-crumbs { font-size: .82rem; color: var(--muted); margin-bottom: 18px; }
 .ar-crumbs a { text-decoration: underline; }
 .ar-read-head { max-width: 760px; display: grid; gap: 12px; }
+.ar-read-plain { margin-top: 26px; }
 .ar-read-title { margin: 0; font-family: var(--serif); font-weight: 700; font-size: clamp(1.8rem, 3.6vw, 2.6rem); line-height: 1.15; }
 .ar-read-by { margin: 0; font-weight: 600; }
 .ar-read-stand { margin: 0; font-size: 1.05rem; line-height: 1.6; }
@@ -164,23 +165,63 @@
 .ar-main a.ar-btn:hover { background: #004d73; border-color: #004d73; }
 .ar-main a.ar-btn--ghost { background: transparent; color: var(--ink); border: 1px solid var(--ink); }
 .ar-main a.ar-btn--ghost:hover { background: var(--ink); color: var(--ivory); }
-.ar-pdf { margin-top: 28px; border: 1px solid var(--line); }
-.ar-pdf object { display: block; width: 100%; height: 85vh; min-height: 600px; }
-.ar-pdf-cover, .ar-note { display: none; }
 .ar-read-cover { width: 100%; max-width: 420px; display: block; border: 1px solid var(--line); }
 
 @media (max-width: 760px) {
   .ar-row { grid-template-columns: minmax(0, 1fr) 96px; gap: 8px 14px; }
   .ar-row-meta { grid-column: 1 / -1; display: flex; gap: 10px; }
   .ar-thumb { width: 96px; }
-  .ar-pdf { display: none; }
-  .ar-pdf-cover, .ar-note { display: block; margin-top: 20px; }
-  .ar-note { font-size: .85rem; color: var(--muted); }
 }
 
 /* a whole issue as a page-flip book (read.html?flip=N) */
 .ar-flip { margin-top: 24px; border: 1px solid var(--line); background: var(--soft); }
 .ar-flip iframe { display: block; width: 100%; height: 82vh; min-height: 520px; border: 0; }
 @media (max-width: 700px) { .ar-flip iframe { height: 70vh; min-height: 420px; } }
+
+/* an issue read from its PDF, as a page-flip book (read.html?flip=N) */
+.ar-book-block { margin-top: 26px; }
+.ar-book { margin: 0; }
+.ar-book-stage { position: relative; display: flex; align-items: center; justify-content: center; height: 62vh; min-height: 340px; max-height: 1000px; background: #e7e2d6; border: 1px solid var(--line); overflow: hidden; touch-action: pan-y; -webkit-user-select: none; user-select: none; }
+/* Two pages across the frame, the spine in the middle; the turning sheet sits
+   on the right half and rotates about that spine. */
+.ar-book-view { position: relative; width: calc(var(--pw, 320px) * 2); height: var(--ph, 445px); perspective: 2600px; perspective-origin: 50% 50%; transform: translateX(var(--shift, 0px)); transition: transform .62s cubic-bezier(.33, .06, .24, 1); }
+/* the cover stands alone, so the closed book is centred instead of sitting in
+   the right half of a spread nobody can see yet */
+.ar-book-view.is-cover { --shift: calc(var(--pw, 320px) / -2); }
+.ar-book-view.is-solo-l { --shift: calc(var(--pw, 320px) / 2); }
+.ar-book-page { position: absolute; top: 0; width: var(--pw, 320px); height: var(--ph, 445px); overflow: hidden; background: #fff; }
+.ar-book-page--l { left: 0; box-shadow: inset -16px 0 24px -16px rgba(0, 0, 0, .45), 0 12px 28px rgba(0, 0, 0, .16); }
+.ar-book-page--r { left: var(--pw, 320px); box-shadow: inset 16px 0 24px -16px rgba(0, 0, 0, .45), 0 12px 28px rgba(0, 0, 0, .16); }
+.ar-book-page-canvas { display: block; width: 100%; height: 100%; }
+.ar-book-page.is-empty { background: transparent; box-shadow: none; }
+.ar-book-load { position: absolute; inset: 0; z-index: 1; display: grid; place-items: center; margin: 0; color: var(--muted); font-size: 1.3rem; letter-spacing: .2em; }
+.ar-book-leaf { position: absolute; top: 0; left: var(--pw, 320px); width: var(--pw, 320px); height: var(--ph, 445px); transform-origin: left center; transform-style: preserve-3d; will-change: transform; transition: transform .62s cubic-bezier(.33, .06, .24, 1); }
+.ar-book-face { position: absolute; inset: 0; overflow: hidden; background: #fff; backface-visibility: hidden; box-shadow: 0 14px 32px rgba(0, 0, 0, .22); }
+.ar-book-face--b { transform: rotateY(180deg); }
+/* A little shading along the spine while the sheet is in the air. */
+.ar-book-leaf.is-flipping .ar-book-face--f::after,
+.ar-book-leaf.is-flipping .ar-book-face--b::after { content: ""; position: absolute; inset: 0; pointer-events: none; }
+.ar-book-leaf.is-flipping .ar-book-face--f::after { background: linear-gradient(90deg, rgba(0, 0, 0, .22), rgba(0, 0, 0, 0) 34%); }
+.ar-book-leaf.is-flipping .ar-book-face--b::after { background: linear-gradient(270deg, rgba(0, 0, 0, .22), rgba(0, 0, 0, 0) 34%); }
+.ar-book-arrow { position: absolute; top: 50%; z-index: 6; width: 46px; height: 78px; transform: translateY(-50%); display: grid; place-items: center; font-size: 1.9rem; line-height: 1; cursor: pointer; color: var(--ink); background: rgba(251, 250, 247, .84); border: 1px solid var(--line); opacity: .5; transition: opacity .2s, background .2s, color .2s; }
+.ar-book-arrow:hover:not(:disabled) { opacity: 1; background: var(--ink); color: var(--ivory); }
+.ar-book-arrow:disabled { opacity: .12; cursor: default; }
+.ar-book-arrow--l { left: 0; border-left: 0; }
+.ar-book-arrow--r { right: 0; border-right: 0; }
+.ar-book-bar { display: flex; align-items: center; justify-content: center; gap: 18px; margin-top: 20px; }
+.ar-book-btn { width: 44px; height: 44px; font-size: 1.5rem; line-height: 1; cursor: pointer; background: var(--ivory); color: var(--ink); border: 1px solid var(--ink); }
+.ar-book-btn:hover:not(:disabled) { background: var(--ink); color: var(--ivory); }
+.ar-book-btn:disabled { opacity: .35; cursor: default; }
+.ar-book-fs { margin-left: 8px; }
+.ar-book-stage:fullscreen { background: #1d1c1a; border: 0; max-height: none; }
+.ar-flip-count { font-variant-numeric: tabular-nums; font-size: .95rem; color: var(--muted); min-width: 72px; text-align: center; }
+@media (max-width: 700px) {
+  .ar-book-arrow { width: 36px; height: 62px; font-size: 1.5rem; }
+  .ar-book-bar { gap: 12px; }
+}
+
+/* the "read online" buttons above the article list (article.html) */
+.ar-online { list-style: none; margin: 18px 0 4px; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+.ar-online li { margin: 0; }
 .ar-main a.nt-btn + a.nt-btn { margin-top: 6px; }
 .ar-main .nt-coll a.nt-btn { display: inline-block; padding: 6px 16px; margin-top: 8px; }

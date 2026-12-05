@@ -10,7 +10,7 @@
   "use strict";
 
   var sb = window.supabase.createClient(
-    (/^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? "https://itnylaavtwmhvzepmxrt.supabase.co" : location.origin + "/sb"),
+    window.PerspectivesEnv.supabaseUrl,
     "sb_publishable_zrfDWNTiHJSEdaK4lxlo3Q_3vz08ZR_", // public by design
     { auth: { storageKey: "sb-itnylaavtwmhvzepmxrt-auth-token" } }
   );
