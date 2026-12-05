@@ -81,6 +81,7 @@
       "err.upload": "Some files did not finish uploading. Please try again.",
       "err.network": "Could not reach the server. Check your connection and try again.",
       "err.server": "Something went wrong on our side. Please try again later.",
+      "err.staticHost": "Submissions are only sent from the live site. This static preview can read the magazine but cannot take a submission.",
       "err.unknown": "This link does not match any submission."
     },
     zh: {
@@ -147,6 +148,7 @@
       "err.upload": "有文件没有上传完，请再试一次。",
       "err.network": "连不上服务器，请检查网络后再试。",
       "err.server": "我们这边出了问题，请稍后再试。",
+      "err.staticHost": "投稿只能在正式站点提交；这个静态预览只能看杂志，收不了投稿。",
       "err.unknown": "这个链接找不到对应的投稿。"
     },
     ja: {
@@ -213,6 +215,7 @@
       "err.upload": "アップロードが終わらなかったファイルがあります。もう一度お試しください。",
       "err.network": "サーバーにつながりません。接続を確認してもう一度お試しください。",
       "err.server": "こちらで問題が起きました。しばらくしてからお試しください。",
+      "err.staticHost": "投稿は本番サイトからのみ送れます。この静的プレビューは閲覧のみです。",
       "err.unknown": "このリンクに対応する投稿が見つかりません。"
     },
     ko: {
@@ -279,6 +282,7 @@
       "err.upload": "업로드가 끝나지 않은 파일이 있습니다. 다시 시도해 주세요.",
       "err.network": "서버에 연결할 수 없습니다. 연결을 확인하고 다시 시도해 주세요.",
       "err.server": "저희 쪽에 문제가 생겼습니다. 잠시 후 다시 시도해 주세요.",
+      "err.staticHost": "투고는 운영 사이트에서만 보낼 수 있습니다. 이 정적 미리보기는 읽기 전용입니다.",
       "err.unknown": "이 링크에 해당하는 투고를 찾을 수 없습니다."
     }
   };
@@ -336,6 +340,11 @@
   }
 
   function api(path, body) {
+    // /api/* runs on the Node side, so a static host such as GitHub Pages has
+    // nothing to answer: say so plainly instead of surfacing a 404.
+    if (window.PerspectivesEnv && window.PerspectivesEnv.staticHost) {
+      return Promise.reject(Object.assign(new Error("static"), { key: "err.staticHost" }));
+    }
     var headers = { "Content-Type": "application/json" };
     var tok = accessToken();
     if (tok) headers.Authorization = "Bearer " + tok;
@@ -678,7 +687,7 @@
   /* ---------------- accounts ---------------- */
 
   var SB = window.supabase && window.supabase.createClient(
-    (/^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? "https://itnylaavtwmhvzepmxrt.supabase.co" : location.origin + "/sb"),
+    window.PerspectivesEnv.supabaseUrl,
     "sb_publishable_zrfDWNTiHJSEdaK4lxlo3Q_3vz08ZR_", // public by design
     { auth: { storageKey: "sb-itnylaavtwmhvzepmxrt-auth-token" } }
   );

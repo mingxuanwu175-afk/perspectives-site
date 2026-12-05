@@ -12,7 +12,8 @@
 (function () {
   "use strict";
 
-  var API = (/^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? "https://itnylaavtwmhvzepmxrt.supabase.co" : location.origin + "/sb");
+  // resolved by lang.js: direct Supabase on a static host, /sb on our own domain
+  var API = window.PerspectivesEnv.supabaseUrl;
   var KEY = "sb_publishable_zrfDWNTiHJSEdaK4lxlo3Q_3vz08ZR_"; // public by design
   var I18N = window.PerspectivesI18N;
   var LOCALES = { en: "en-GB", zh: "zh-CN", ja: "ja-JP", ko: "ko-KR" };
