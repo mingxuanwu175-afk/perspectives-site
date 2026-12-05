@@ -1,6 +1,3 @@
 {
-  "regions": ["sin1"],
-  "rewrites": [
-    { "source": "/sb/:path*", "destination": "https://itnylaavtwmhvzepmxrt.supabase.co/:path*" }
-  ]
+  "regions": ["sin1"]
 }

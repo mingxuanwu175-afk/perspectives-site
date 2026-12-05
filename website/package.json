@@ -1,6 +1,6 @@
 {
-  "name": "perspectives-website",
+  "name": "perspectives-site",
   "private": true,
   "type": "module",
-  "description": "Perspectives website: static pages plus the functions in api/ (Supabase)."
+  "description": "Perspectives, the student magazine of XWA: static site plus sign-up functions in api/ for Vercel."
 }
