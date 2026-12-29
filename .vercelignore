@@ -9,3 +9,9 @@ design-system
 qr
 dev
 CONTRIBUTING.md
+website/books
+website/demo
+website/vercelignore.txt
+website/gitignore.txt
+deployment
+website/content/collections/issue1

@@ -312,7 +312,7 @@ footer{
 
 /* ---------- 导航栏：窄屏收进下拉菜单，大屏可手动折叠 ----------
    js/nav.js 只负责建这两个按钮和切换 class，显示哪一个由这里决定；
-   断点 768px 必须和 nav.js 里的 BREAKPOINT 一致。 */
+   断点 960px 必须和 nav.js 里的 BREAKPOINT 一致。 */
 .sr-only{
     position:absolute;
     width:1px;
@@ -364,7 +364,7 @@ header.nav-collapsed .nav-collapse svg{
 }
 
 /* 大屏：导航照常横排；点箭头可以整条收起，再点恢复（状态跨页面记住） */
-@media (min-width: 769px){
+@media (min-width: 961px){
     .nav-collapse{
         display:inline-flex;
         margin-left:8px;
@@ -386,7 +386,7 @@ header.nav-collapsed .nav-collapse svg{
 /* 窄屏：一条汉堡按钮 + 下拉面板，导航项竖排，不再挤成一团。
    规则都挂在 header[data-nav-ready] 下——那是 nav.js 建好按钮后才写的标记，
    所以脚本被禁用时导航仍然是原来的横排，不会变成“看不见也点不到”。 */
-@media (max-width: 768px){
+@media (max-width: 960px){
     header[data-nav-ready="1"] .nav-toggle{
         display:inline-flex;
         margin-left:auto;
@@ -446,7 +446,7 @@ header.nav-collapsed .nav-collapse svg{
    instead of the window edges; the logo on a row of its own, large; the
    links on a second row, bold and underlined, with the account and language
    pushed to the right; the heavy black rule under it all. */
-@media (min-width: 769px){
+@media (min-width: 961px){
     header{
         flex-wrap: wrap;
         padding: 12px max(16px, 3vw, calc((100% - 1200px) / 2 + 3vw)) 0;
@@ -538,23 +538,23 @@ header.nav-collapsed .nav-collapse svg{
 .nav-util svg{
     flex: 0 0 auto;
 }
-@media (min-width: 769px){
+@media (min-width: 961px){
     .nav-util{ order: 1; }
     header > a:first-child{ flex: 0 1 auto; margin-right: auto; }
 }
-@media (max-width: 768px){
+@media (max-width: 960px){
     .nav-util{ margin-right: 4px; }
     .nav-util > a{ padding: 6px 10px; border-left: 0; font-size: .85rem; }
     .nav-util > a.nav-util-ico span{ position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
     .nav-util > a.nav-user .nav-badge{ display: none; }
     .nav-util > a.nav-user{ max-width: 7em; overflow: hidden; }
 }
-@media (min-width: 769px){
+@media (min-width: 961px){
     /* with the account link in the quick-link row, language closes the main row on the right */
     .nav_links .lang-btn{ margin-left: auto; }
     .nav_links > [data-review-link] ~ .lang-btn{ margin-left: 8px; }
 }
-@media (min-width: 769px){
+@media (min-width: 961px){
     /* folding the main links must not move the quick links: the fold arrow
        keeps its place right after them instead of taking the free space */
     header.nav-collapsed .nav-collapse{ margin-left: 8px; }
@@ -572,7 +572,7 @@ header.nav-collapsed .nav-collapse svg{
     color: var(--oxblood);
     text-decoration: none;
 }
-@media (min-width: 769px){
+@media (min-width: 961px){
     .nav_links > a{ text-decoration: none; }
 }
 

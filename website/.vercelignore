@@ -1,0 +1,8 @@
+# Publish only the current site and its verified library.
+.vercel
+.env*
+books
+demo
+vercelignore.txt
+gitignore.txt
+content/collections/issue1

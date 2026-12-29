@@ -14,6 +14,7 @@
   "use strict";
 
   var I18N = window.PerspectivesI18N;
+  var Editions = window.PerspectivesEditions;
   var MB = 1024 * 1024;
   var KINDS = ["writing", "art", "photo", "other"];
   var MAX_FEATURED = 5;
@@ -96,13 +97,19 @@
   function t(k, v) { return ctx.t(k, v); }
   function el(a, b, c) { return ctx.el(a, b, c); }
   function fileUrl(path) {
+    if (Editions && Editions.asset(path)) return Editions.asset(path);
     return path ? ctx.url + "/storage/v1/object/public/articles/" + path.split("/").map(encodeURIComponent).join("/") : "";
+  }
+  function editionFor(a) { return Editions && Editions.parse(a.content); }
+  function editionText(a, field) {
+    var data = editionFor(a), l = I18N && I18N.current === "zh" ? "zh" : "en";
+    return data && data[l] && data[l][field] || (field === "author" ? a.author_name : a[field]);
   }
   function errText(err) {
     var m = String((err && (err.message || err.error_description)) || err);
     if (/homepage_full/.test(m)) return t("ma.homeFull");
     if (/articles_publish_ready/.test(m)) return t("ma.err.ready");
-    return t("ma.err.other", { msg: m });
+    return I18N && I18N.error ? I18N.error(err) : t("ma.err.other", { msg: m });
   }
   function load() {
     return ctx.sb.from("articles").select("*").order("created_at", { ascending: false }).then(function (r) {
@@ -166,7 +173,7 @@
         el("ol", { class: "ma-order" }, feat.map(function (a, i) {
           return el("li", {}, [
             a.cover_path ? el("img", { class: "ma-thumb", src: fileUrl(a.cover_path), alt: "" }) : el("span", { class: "ma-thumb" }),
-            el("div", { class: "ma-order-title" }, [el("b", { text: a.title }), el("span", { class: "r-muted", text: a.author_name })]),
+            el("div", { class: "ma-order-title" }, [el("b", { text: editionText(a, "title") }), el("span", { class: "r-muted", text: editionText(a, "author") })]),
             el("div", { class: "ma-order-btns" }, [
               el("button", { type: "button", class: "r-btn r-btn--ghost r-btn--small", text: "↑", title: t("ma.up"), "aria-label": t("ma.up"), disabled: i === 0, on: { click: function () { move(feat, i, -1, note); } } }),
               el("button", { type: "button", class: "r-btn r-btn--ghost r-btn--small", text: "↓", title: t("ma.down"), "aria-label": t("ma.down"), disabled: i === feat.length - 1, on: { click: function () { move(feat, i, 1, note); } } }),
@@ -188,7 +195,7 @@
         el("tbody", {}, hits.map(function (a) {
           return el("tr", {}, [
             el("td", {}, [a.cover_path ? el("img", { class: "ma-thumb", src: fileUrl(a.cover_path), alt: "" }) : el("span", { class: "ma-thumb" })]),
-            el("td", {}, [el("div", { class: "r-title", text: a.title }), el("div", { class: "r-muted", text: a.author_name })]),
+            el("td", {}, [el("div", { class: "r-title", text: editionText(a, "title") }), el("div", { class: "r-muted", text: editionText(a, "author") })]),
             el("td", { text: t("k." + a.kind) }),
             el("td", { text: a.issue ? String(a.issue) : "—" }),
             el("td", { class: "r-nowrap", text: ctx.when(a.published_at || a.created_at) }),
@@ -222,17 +229,38 @@
     }
     var title = input("ma-title", a.title, { maxlength: "200" });
     var author = input("ma-author", a.author_name, { maxlength: "120" });
+    var existingEdition = editionFor(a);
+    var originalEdition = existingEdition ? JSON.parse(JSON.stringify(existingEdition)) : null;
+    function editionValue(l, key, fallback) { return existingEdition && existingEdition[l] && existingEdition[l][key] || fallback || ""; }
+    title.value = editionValue("en", "title", a.title);
+    author.value = editionValue("en", "author", a.author_name);
+    var titleZh = input("ma-title-zh", editionValue("zh", "title"), { maxlength: "200", lang: "zh" });
+    var authorZh = input("ma-author-zh", editionValue("zh", "author"), { maxlength: "200", lang: "zh" });
     var kind = el("select", { id: "ma-kind" }, KINDS.map(function (k) { return el("option", { value: k, text: t("k." + k), selected: (a.kind || "writing") === k }); }));
-    var issue = input("ma-issue", a.issue, { type: "number", min: "1", max: "999", inputmode: "numeric" });
+    var issue = input("ma-issue", a.issue, { type: "number", min: "1", max: "2", inputmode: "numeric" });
     var stand = el("textarea", { id: "ma-stand", rows: "3", maxlength: "300" });
-    stand.value = a.standfirst || "";
+    stand.value = editionValue("en", "standfirst", a.standfirst);
+    var standZh = el("textarea", { id: "ma-stand-zh", rows: "3", maxlength: "300", lang: "zh" });
+    standZh.value = editionValue("zh", "standfirst");
+    function plainBody(l) {
+      var data = existingEdition && existingEdition[l];
+      return data && data.sections ? data.sections.map(function (s) {
+        return (s.heading ? s.heading + "\n\n" : "") + s.paragraphs.map(function (p) { return typeof p === "string" ? p : p.text; }).join("\n\n");
+      }).join("\n\n") : "";
+    }
+    var bodyEn = el("textarea", { id: "ma-body-en", rows: "16", class: "ma-body-editor", lang: "en" });
+    var bodyZh = el("textarea", { id: "ma-body-zh", rows: "16", class: "ma-body-editor", lang: "zh" });
+    var initialEn = plainBody("en"), initialZh = plainBody("zh");
+    bodyEn.value = initialEn; bodyZh.value = initialZh;
+    var sourcePages = input("ma-source-pages", existingEdition && existingEdition.source ? existingEdition.source.pages.join(", ") : "");
     var cover = el("input", { id: "ma-cover", type: "file", accept: "image/jpeg,image/png,image/webp" });
     var pdf = el("input", { id: "ma-pdf", type: "file", accept: "application/pdf" });
     var ok = el("input", { id: "ma-ok", type: "checkbox" });
     ok.checked = !!a.author_confirmed;
+    pdf.addEventListener("change", function () { ok.checked = false; });
 
     function field(id, key, node, extra) {
-      return el("div", { class: "ma-field" }, [el("label", { for: id, text: t(key) }), node, extra || null]);
+      return el("div", { class: "ma-field" }, [el("label", { for: id, "data-i18n": key, text: t(key) }), node, extra || null]);
     }
     function current(path) {
       return path ? el("p", { class: "r-note" }, [t("ma.current") + " ", el("a", { href: fileUrl(path), target: "_blank", rel: "noopener", text: path.split("/").pop() + " (" + t("ma.view") + ")" })]) : null;
@@ -262,7 +290,7 @@
       return pdfFile.arrayBuffer().then(function (buf) {
         return lib.getDocument({ data: buf }).promise;
       }).then(function (doc) {
-        var n = Math.min(4, doc.numPages), jobs = [];
+        var n = doc.numPages, jobs = [];
         for (var i = 1; i <= n; i++) jobs.push(i);
         return jobs.reduce(function (chain, i) {
           return chain.then(function (out) {
@@ -293,14 +321,43 @@
       var c = cover.files[0], p = pdf.files[0];
       if (!title.value.trim()) return (msg.textContent = t("ma.err.title"));
       if (!author.value.trim()) return (msg.textContent = t("ma.err.author"));
+      var issueNo = +issue.value;
+      if ([1, 2].indexOf(issueNo) === -1) return (msg.textContent = t("ma.err.issue"));
+      var source = originalEdition && originalEdition.source && +originalEdition.source.issue === issueNo
+        ? originalEdition.source : (Editions && Editions.sourceForIssue(issueNo));
+      var pages = [];
+      var validPages = sourcePages.value.split(/[,，]/).every(function (part) {
+        var range = part.trim().match(/^(\d+)(?:\s*[-–—]\s*(\d+))?$/);
+        if (!range) return false;
+        var first = +range[1], last = +(range[2] || range[1]);
+        if (first < 1 || last < first || last > (issueNo === 1 ? 13 : 100)) return false;
+        for (var page = first; page <= last; page++) if (pages.indexOf(page) === -1) pages.push(page);
+        return true;
+      });
+      var edition = originalEdition ? JSON.parse(JSON.stringify(originalEdition)) : { version: 1, source: {}, en: {}, zh: {} };
+      edition.source = Object.assign({}, source || {}, { issue: issueNo, pages: pages });
+      ["en", "zh"].forEach(function (l) {
+        var body = l === "en" ? bodyEn.value : bodyZh.value;
+        edition[l] = Object.assign({}, edition[l], {
+          title: (l === "en" ? title.value : titleZh.value).trim(),
+          author: (l === "en" ? author.value : authorZh.value).trim(),
+          standfirst: (l === "en" ? stand.value : standZh.value).trim()
+        });
+        if (!originalEdition || body !== (l === "en" ? initialEn : initialZh)) {
+          edition[l].sections = [{ heading: "", paragraphs: body.split(/\n\s*\n/).map(function (x) { return x.trim(); }).filter(Boolean) }];
+        }
+      });
+      if ((status === "published" || (!status && a.status === "published")) &&
+          (!validPages || !pages.length || !source || !Editions || !Editions.complete(edition))) return (msg.textContent = t("ma.err.editions"));
       if (c && (!/^image\/(jpeg|png|webp)$/.test(c.type) || c.size > 10 * MB)) return (msg.textContent = t("ma.err.cover"));
       if (p && (p.type !== "application/pdf" || p.size > 50 * MB)) return (msg.textContent = t("ma.err.pdf"));
-      if (status === "published" && (!ok.checked || !(c || a.cover_path) || !(p || a.pdf_path))) return (msg.textContent = t("ma.err.ready"));
+      if ((status === "published" || (!status && a.status === "published")) && (!ok.checked || !(c || a.cover_path) || !(p || a.pdf_path))) return (msg.textContent = t("ma.err.ready"));
       busy(true);
+      if (p) delete edition.spread_path;
       var fields = {
         title: title.value.trim(), author_name: author.value.trim(), kind: kind.value,
         issue: issue.value ? parseInt(issue.value, 10) : null, standfirst: stand.value.trim(),
-        author_confirmed: ok.checked
+        author_confirmed: ok.checked, content: JSON.stringify(edition)
       };
       if (!a.id && a.submission_id) fields.submission_id = a.submission_id;
       var old = { cover: a.cover_path, pdf: a.pdf_path, pages: a.page_paths || [] };
@@ -323,7 +380,7 @@
         if (fields.cover_path && old.cover) stale.push(old.cover);
         if (fields.pdf_path && old.pdf) stale.push(old.pdf);
         if (fields.page_paths) stale = stale.concat(old.pages);
-        if (stale.length) ctx.sb.storage.from("articles").remove(stale);
+        // Keep prior files available for provenance and recovery.
         return load().then(function () { editing = saved; flash = ""; paint(); root.querySelector(".ma-form .r-error").textContent = t("ma.saved"); });
       }).catch(function (err) {
         busy(false);
@@ -348,7 +405,7 @@
     }
 
     var published = a.status === "published";
-    function btn(key, cls, fn) { var b = el("button", { type: "button", class: cls, text: t(key), on: { click: fn } }); buttons.push(b); return b; }
+    function btn(key, cls, fn) { var b = el("button", { type: "button", class: cls, "data-i18n": key, text: t(key), on: { click: fn } }); buttons.push(b); return b; }
     var actions = published
       ? [btn("ma.saveChanges", "r-btn", function () { save(); }), btn("ma.unpublish", "r-btn r-btn--ghost", function () { save("draft"); })]
       : [btn("ma.publish", "r-btn", function () { save("published"); }), btn("ma.save", "r-btn r-btn--ghost", function () { save("draft"); })];
@@ -356,22 +413,30 @@
 
     return el("section", { class: "ma ma-form" }, [
       el("button", { type: "button", class: "r-link", text: t("ma.back"), on: { click: function () { editing = null; paint(); } } }),
-      el("h1", { text: isNew ? t("ma.newTitle") : a.title }),
+      el("h1", { text: isNew ? t("ma.newTitle") : editionText(a, "title"), "data-title-en": isNew ? false : editionValue("en", "title", a.title), "data-title-zh": isNew ? false : editionValue("zh", "title", a.title) }),
       a.fromTitle ? el("p", { class: "r-note", text: t("ma.fromSub", { title: a.fromTitle }) }) : null,
       isNew ? null : el("p", {}, [el("span", { class: "r-pill r-pill--" + (published ? "published" : "uploading"), text: t("ma.st." + a.status) })]),
       el("div", { class: "ma-grid" }, [
-        field("ma-title", "ma.title", title),
-        field("ma-author", "ma.author", author),
+        field("ma-title", "ma.titleEn", title),
+        field("ma-title-zh", "ma.titleZh", titleZh),
+        field("ma-author", "ma.authorEn", author),
+        field("ma-author-zh", "ma.authorZh", authorZh),
         field("ma-kind", "ma.type", kind),
         field("ma-issue", "ma.issue", issue),
-        field("ma-stand", "ma.stand", stand),
+        field("ma-source-pages", "ma.sourcePages", sourcePages),
+        field("ma-stand", "ma.standEn", stand),
+        field("ma-stand-zh", "ma.standZh", standZh),
         field("ma-cover", "ma.cover", cover, el("div", {}, [
           a.cover_path ? el("img", { class: "ma-preview", src: fileUrl(a.cover_path), alt: "" }) : null
         ])),
         field("ma-pdf", "ma.pdf", pdf, current(a.pdf_path))
       ]),
-      el("label", { class: "ma-ok", for: "ma-ok" }, [ok, el("span", { text: t("ma.confirm") })]),
-      a.author_confirmed && a.confirmed_at ? el("p", { class: "r-note", text: t("ma.confirmedAt", { when: ctx.when(a.confirmed_at) }) }) : null,
+      el("section", { class: "ma-edition-editors" }, [
+        field("ma-body-en", "ma.bodyEn", bodyEn), field("ma-body-zh", "ma.bodyZh", bodyZh),
+        el("p", { class: "r-note", "data-i18n": "ma.bodyHint", text: t("ma.bodyHint") })
+      ]),
+      el("label", { class: "ma-ok", for: "ma-ok" }, [ok, el("span", { "data-i18n": "ma.confirm", text: t("ma.confirm") })]),
+      a.author_confirmed && a.confirmed_at ? el("p", { class: "r-note", "data-confirmed-at": a.confirmed_at, text: t("ma.confirmedAt", { when: ctx.when(a.confirmed_at) }) }) : null,
       msg,
       el("div", { class: "ma-actions" }, actions)
     ]);
@@ -399,7 +464,7 @@
     mount: function (node, c) {
       ctx = c; root = node;
       root.replaceChildren(el("p", { class: "r-muted", text: "…" }));
-      load().then(function () { return fromSubmission(c.from); }).then(paint, function (err) { root.replaceChildren(el("p", { class: "r-error", text: errText(err) })); });
+      Promise.all([load(), Editions ? Editions.load() : Promise.resolve([])]).then(function () { return fromSubmission(c.from); }).then(paint, function (err) { root.replaceChildren(el("p", { class: "r-error", text: errText(err) })); });
     },
     // On a language switch, keep what is being typed: repaint the list only.
     repaint: function () { if (!editing) paint(); }

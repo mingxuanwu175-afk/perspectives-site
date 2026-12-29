@@ -456,7 +456,7 @@
     b.addEventListener("click", function () {
       b.disabled = true;
       client.auth.signInWithOAuth({ provider: "google", options: { redirectTo: location.href } }).then(function (r) {
-        if (r.error) { b.disabled = false; if (msgNode) msgNode.textContent = r.error.message; }
+        if (r.error) { b.disabled = false; if (msgNode) msgNode.textContent = I18N.error(r.error); }
       });
     });
     return b;

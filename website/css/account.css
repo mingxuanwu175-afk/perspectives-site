@@ -78,3 +78,9 @@ a.c-ghost:hover { background: #F1ECE2; }
 #change-password .c-hint { margin: 0 0 20px; }
 #change-password .c-notice { margin: 20px 0 0; }
 #change-password input[readonly] { background: #F1ECE2; color: var(--muted); }
+
+/* Signed in: the ways on, as one list. */
+.a-ways { list-style: none; margin: 20px 0 28px; padding: 0; border-top: 1px solid var(--line); }
+.a-ways a { display: flex; justify-content: space-between; padding: 13px 2px; border-bottom: 1px solid var(--line); color: var(--ink); font-weight: 600; }
+.a-ways a::after { content: "\203A"; color: var(--muted); }
+.a-ways a:hover, .a-ways a:hover::after { color: var(--oxblood); }

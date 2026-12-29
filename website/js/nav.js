@@ -1,8 +1,8 @@
 /* Top bar behaviour, in two halves that never run at the same time:
  *
- *   narrow screens (<= 768px)  every nav item moves into one dropdown behind a
+ *   narrow screens (<= 960px)  every nav item moves into one dropdown behind a
  *                             hamburger button, so the bar never wraps or squeezes;
- *   wide screens  (> 768px)   the bar stays inline, and a chevron button can
+ *   wide screens  (> 960px)   the bar stays inline, and a chevron button can
  *                             fold it away and bring it back (the choice is
  *                             remembered for the next page).
  *
@@ -12,7 +12,7 @@
  */
 (function () {
   "use strict";
-  var BREAKPOINT = 768;   // keep in sync with the media queries in css/style.css
+  var BREAKPOINT = 960;   // keep in sync with the media queries in css/style.css
   var STORE = "perspectives:nav-collapsed";
   var I18N = window.PerspectivesI18N;
   var WORDS = {

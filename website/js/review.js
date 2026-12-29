@@ -40,6 +40,14 @@
       "rv.errExists": "This email already has an account. Sign in instead.",
       "rv.errRate": "Too many emails sent just now. Wait a few minutes and try again.",
       "rv.errShortPassword": "The password needs at least 8 characters.",
+      "rv.workspace": "Editorial workspace",
+      "rv.workspaceLead": "Read submissions, preview original files and keep review decisions together.",
+      "rv.accessNote": "Access is available to authorised editors and administrators.",
+      "rv.authorAccess": "Looking for your own submissions?",
+      "rv.authorLink": "Go to your account",
+      "rv.needAccess": "Contact the editors about access",
+      "rv.errEmailRequired": "Enter a valid email address to continue.",
+      "rv.errPasswordRequired": "Enter your password to continue.",
       "rv.submissions": "Submissions",
       "rv.waiting": "{n} waiting for review",
       "rv.noneWaiting": "Nothing waiting for review",
@@ -112,6 +120,14 @@
       "rv.errExists": "这个邮箱已经注册过了，请直接登录。",
       "rv.errRate": "邮件发送太频繁，请过几分钟再试。",
       "rv.errShortPassword": "密码至少需要 8 个字符。",
+      "rv.workspace": "编辑工作台",
+      "rv.workspaceLead": "集中查看来稿、预览原始附件，并更新作品的审阅状态。",
+      "rv.accessNote": "此入口仅向已获授权的编辑和管理员开放。",
+      "rv.authorAccess": "想查看自己投递的作品？",
+      "rv.authorLink": "前往我的账号",
+      "rv.needAccess": "联系编辑部咨询权限",
+      "rv.errEmailRequired": "请填写有效的邮箱地址。",
+      "rv.errPasswordRequired": "请填写密码。",
       "rv.submissions": "投稿",
       "rv.waiting": "有 {n} 份待审",
       "rv.noneWaiting": "暂时没有待审投稿",
@@ -390,8 +406,8 @@
     state.note = note || null;
     var signup = mode === "signup";
     var msg = el("p", { class: "r-error", role: "alert" });
-    var form = el("form", { class: "r-auth" }, [
-      el("h1", { text: signup ? t("rv.signup") : t("rv.signin") }),
+    var form = el("form", { class: "r-auth", novalidate: true }, [
+      el("h2", { text: signup ? t("rv.signup") : t("rv.signin") }),
       note ? el("p", { class: "r-note", text: note }) : null,
       signup ? el("label", { for: "a-name", text: t("rv.username") }) : null,
       signup ? el("input", { id: "a-name", maxlength: "40", autocomplete: "nickname" }) : null,
@@ -407,6 +423,9 @@
       e.preventDefault();
       var email = document.getElementById("a-email").value.trim();
       var pass = document.getElementById("a-pass").value;
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { msg.textContent = t("rv.errEmailRequired"); document.getElementById("a-email").focus(); return; }
+      if (!pass) { msg.textContent = t("rv.errPasswordRequired"); document.getElementById("a-pass").focus(); return; }
+      if (signup && pass.length < 8) { msg.textContent = t("rv.errShortPassword"); document.getElementById("a-pass").focus(); return; }
       var btn = form.querySelector(".r-btn"); btn.disabled = true;
       var done = function (res) {
         btn.disabled = false;
@@ -424,7 +443,18 @@
       }
     });
     meEl.replaceChildren();
-    app.replaceChildren(form);
+    app.replaceChildren(el("div", { class: "task-layout task-layout--staff" }, [
+      el("section", { class: "task-story account-story" }, [
+        el("h1", { text: t("rv.workspace") }),
+        el("p", { class: "info-lead", text: t("rv.workspaceLead") }),
+        el("p", { class: "task-access-note", text: t("rv.accessNote") }),
+        el("div", { class: "task-help-links" }, [
+          el("p", { text: t("rv.authorAccess") }),
+          el("a", { class: "text-link", href: "account.html", text: t("rv.authorLink") }),
+          el("a", { class: "text-link", href: lang() === "zh" ? "contact-zh.html" : "contact.html", text: t("rv.needAccess") })
+        ])
+      ]), form
+    ]));
   }
 
   /* ---------------- dashboard ---------------- */
@@ -492,7 +522,7 @@
     btn.disabled = true;
     sb.storage.from("submissions").createSignedUrl(f.path, 300, { download: f.name }).then(function (r) {
       btn.disabled = false;
-      if (r.error) { showError(r.error.message); return; }
+      if (r.error) { showError(I18N.error(r.error)); return; }
       location.href = r.data.signedUrl;
     });
   }
@@ -522,7 +552,7 @@
     document.body.classList.add("r-preview-open");
     close.focus();
     sb.storage.from("submissions").createSignedUrl(f.path, 300).then(function (r) {
-      if (r.error) { body.replaceChildren(errorBox(r.error.message)); return; }
+      if (r.error) { body.replaceChildren(errorBox(I18N.error(r.error))); return; }
       var url = r.data.signedUrl;
       var kind = String(f.type || "").toLowerCase();
       var named = String(f.name || "").toLowerCase();
@@ -556,7 +586,7 @@
     box.appendChild(el("h3", { text: t("rv.files") }));
     box.appendChild(files);
     sb.from("submission_files").select("path,name,size,type").eq("submission_id", s.id).order("path").then(function (res) {
-      if (res.error) { files.replaceChildren(errorBox(res.error.message)); return; }
+      if (res.error) { files.replaceChildren(errorBox(I18N.error(res.error))); return; }
       files.replaceChildren.apply(files, res.data.map(function (f) {
         var view = el("button", { type: "button", class: "r-btn r-btn--small r-btn--preview", text: t("rv.preview") });
         view.addEventListener("click", function () { previewFile(f, view); });
@@ -580,7 +610,7 @@
       save.disabled = true; saved.textContent = "";
       sb.from("submissions").update({ status: sel.value }).eq("id", s.id).select("status").then(function (res) {
         save.disabled = false;
-        if (res.error || !res.data.length) { saved.textContent = t("rv.notSaved") + (res.error ? res.error.message : t("rv.noPermission")); return; }
+        if (res.error || !res.data.length) { saved.textContent = t("rv.notSaved") + (res.error ? I18N.error(res.error) : t("rv.noPermission")); return; }
         s.status = res.data[0].status; saved.textContent = t("rv.saved");
         render();
       });
@@ -618,7 +648,7 @@
   function fail(err) {
     state.view = "error";
     state.lastError = err;
-    app.replaceChildren(errorBox(t("rv.error", { msg: err && err.message ? err.message : String(err) })));
+    app.replaceChildren(errorBox(I18N.error(err)));
   }
 
   function boot() {
@@ -649,10 +679,15 @@
     }).catch(fail);
   }
 
-  /* 语言切换：重绘当前视图（表单里已输入的内容会重置，切换语言是主动操作，可接受） */
+  /* Repaint labels in the selected language without losing a typed credential. */
   document.addEventListener("languagechange", function () {
     if (state.view === "dash") render();
-    else if (state.view === "auth") authView(state.mode, state.note);
+    else if (state.view === "auth") {
+      var fields = {};
+      ["a-name", "a-email", "a-pass"].forEach(function (id) { var input = document.getElementById(id); if (input) fields[id] = input.value; });
+      authView(state.mode, state.note);
+      Object.keys(fields).forEach(function (id) { var input = document.getElementById(id); if (input) input.value = fields[id]; });
+    }
     else if (state.view === "error") fail(state.lastError);
   });
 

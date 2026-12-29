@@ -138,7 +138,7 @@
 
   // 有内容的语言（顺序 = 字典里定义的顺序），空字典自动排除
   function languages() {
-    return Object.keys(translations).filter(function (code) {
+    return ["en", "zh"].filter(function (code) {
       var dict = translations[code];
       return dict && Object.keys(dict).length > 0;
     });
@@ -159,6 +159,9 @@
 
   function readSaved() {
     try {
+      var requested = new URLSearchParams(global.location.search).get("lang");
+      if (isUsable(requested)) return requested;
+      if (document.documentElement.getAttribute("data-page-lang") === "zh") return "zh";
       var saved = global.localStorage.getItem(STORAGE_KEY);
       return isUsable(saved) ? saved : DEFAULT_LANG;
     } catch (e) {
@@ -176,6 +179,14 @@
   function setLanguage(lang) {
     if (!isUsable(lang)) lang = DEFAULT_LANG;
     currentLang = lang;
+    // Keep explicitly shared language links in sync before paired pages redirect.
+    try {
+      var address = new URL(global.location.href);
+      if (address.searchParams.has("lang") && address.searchParams.get("lang") !== lang) {
+        address.searchParams.set("lang", lang);
+        global.history.replaceState(null, "", address.pathname + address.search + address.hash);
+      }
+    } catch (e) { /* File previews may not permit history changes. */ }
 
     var nodes = document.querySelectorAll("[data-i18n]");
     for (var i = 0; i < nodes.length; i++) {
@@ -196,11 +207,27 @@
       if (phText !== null && phText !== undefined) holders[j].setAttribute("placeholder", phText);
     }
 
+    ["aria-label", "title", "alt"].forEach(function (attribute) {
+      var selector = "[data-i18n-" + attribute + "]";
+      var targets = document.querySelectorAll(selector);
+      for (var n = 0; n < targets.length; n++) {
+        var value = textFor(lang, targets[n].getAttribute("data-i18n-" + attribute), null);
+        if (value !== null && value !== undefined) targets[n].setAttribute(attribute, value);
+      }
+    });
+
     // 隐私说明有独立的中文页：中文时页脚链接指向 privacy-zh.html，其余语言回英文页
     var privacyLinks = document.querySelectorAll('a[data-i18n="footer.privacy"]');
     for (var k = 0; k < privacyLinks.length; k++) {
       privacyLinks[k].setAttribute("href", lang === "zh" ? "privacy-zh.html" : "privacy.html");
     }
+    var contactLinks = document.querySelectorAll('a[data-i18n="footer.contact"]');
+    for (var c = 0; c < contactLinks.length; c++) {
+      contactLinks[c].setAttribute("href", lang === "zh" ? "contact-zh.html" : "contact.html");
+    }
+    document.querySelectorAll('a[href="about.html"], a[href="about-zh.html"]').forEach(function (link) {
+      link.setAttribute("href", lang === "zh" ? "about-zh.html" : "about.html");
+    });
 
     // 告诉浏览器和读屏软件当前语言
     document.documentElement.lang = lang;

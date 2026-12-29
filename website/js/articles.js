@@ -16,14 +16,14 @@
   var KEY = "sb_publishable_zrfDWNTiHJSEdaK4lxlo3Q_3vz08ZR_"; // public by design
   var I18N = window.PerspectivesI18N;
   var LOCALES = { en: "en-GB", zh: "zh-CN", ja: "ja-JP", ko: "ko-KR" };
-  // Whole issues as page-flip books (made on heyzine.com from the print PDF),
-  // shown at read.html?flip=N. Add a line here for each new issue.
+  // Selected published works, with original page references and bilingual text.
   var FLIPBOOKS = {
-    2: { url: "https://heyzine.com/flip-book/3a0b46e6e6.html", cover: "img/issue2-cover.jpg" }
+    2: { url: "flipbook.html?issue=2", cover: "img/issue2-cover.jpg" }
   };
   function flipHref(n) { return "read.html?flip=" + n; }
 
-  var FIELDS = "id,title,author_name,kind,issue,standfirst,cover_path,pdf_path,page_paths,featured,featured_rank,published_at";
+  var FIELDS = "id,title,author_name,kind,issue,standfirst,content,cover_path,pdf_path,page_paths,featured,featured_rank,published_at";
+  var Editions = window.PerspectivesEditions;
 
   var WORDS = {
     en: {
@@ -109,14 +109,22 @@
   }
   function file(path, download) {
     if (!path) return "";
+    if (Editions && Editions.asset(path)) return Editions.asset(path);
     var u = API + "/storage/v1/object/public/articles/" + path.split("/").map(encodeURIComponent).join("/");
     return download ? u + "?download=" + encodeURIComponent(download) : u;
   }
   function href(a) { return "read.html?id=" + encodeURIComponent(a.id); }
+  var liveLibrary;
   function get(query) {
-    return fetch(API + "/rest/v1/articles?select=" + FIELDS + "&status=eq.published&" + query, {
+    if (!liveLibrary) liveLibrary = fetch(API + "/rest/v1/articles?select=" + FIELDS + "&status=eq.published", {
       headers: { apikey: KEY, Authorization: "Bearer " + KEY }
-    }).then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); });
+    }).then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }).catch(function () { return null; });
+    if (!Editions) return liveLibrary;
+    return Editions.load().then(function (saved) {
+      return liveLibrary.then(function (rows) {
+        return Editions.merge(rows || saved, saved, query);
+      });
+    });
   }
 
   /* ---------------- shared pieces ---------------- */
@@ -148,7 +156,8 @@
       el("a", { class: "ar-row-img", href: href(a), tabindex: "-1", "aria-hidden": "true" }, [cover(a, "ar-thumb")])
     ]);
   }
-  function message(root, key) { root.replaceChildren(el("p", { class: "ar-msg", text: t(key) })); }
+  function message(root, key) { root.replaceChildren(el("section", { class: "edition-empty", role: "status" }, [
+    el("h1", { text: t(key) }), el("a", { class: "ar-btn", href: "article.html", text: t("ar.all") })])); }
 
   /* ---------------- homepage (after nature.com) ---------------- */
 
@@ -169,6 +178,8 @@
     if (slideAt >= feat.length) slideAt = 0;
     var slides = feat.map(function (a, i) {
       var big = cover(a, "st-main-img");
+      var mainPath = a.edition && a.edition.spread_path || a.cover_path;
+      if (big.tagName === "IMG") { big.src = file(mainPath); big.loading = i ? "lazy" : "eager"; }
       var pages = (a.page_paths || []).slice(0, 4);
       var shots = pages.length ? el("ul", { class: "st-shots" }, pages.map(function (p) {
         var u = file(p);
@@ -176,7 +187,7 @@
           el("img", { src: u, alt: "", loading: "lazy" })
         ]);
       })) : null;
-      if (shots) shots.addEventListener("mouseleave", function () { if (big.tagName === "IMG") big.src = file(a.cover_path); });
+      if (shots) shots.addEventListener("mouseleave", function () { if (big.tagName === "IMG") big.src = file(mainPath); });
       return el("a", { class: "st-slide", href: href(a), "aria-hidden": i === slideAt ? null : "true", tabindex: i === slideAt ? null : "-1" }, [
         el("div", { class: "st-main" }, [big]),
         el("div", { class: "st-info" }, [
@@ -366,7 +377,7 @@
       // "... cover"), otherwise the first piece of that issue with a picture.
       var inIssue = all.filter(function (a) { return a.issue === issueNo && a.cover_path; });
       var issueCover = issueNo ? (inIssue.filter(function (a) { return /封面|cover/i.test(a.title); })[0] || inIssue[0] || (FLIPBOOKS[issueNo] ? {} : null)) : null;
-      var cards = others.slice(0, issueCover ? 4 : 5).map(card);
+      var cards = others.filter(function (a) { return a.kind === "writing"; }).slice(0, issueCover ? 3 : 4).map(card);
       if (issueCover) cards.push(issueCard(issueNo, issueCover));
 
       var parts = [lead(feat)];
@@ -374,12 +385,12 @@
       // Then, as on nature.com: a "News & Comment" block (writing), a "Reviews &
       // Analysis" block (art and photography), the dated latest list, the
       // issues as collections, and the sign-up strip (here: submit / join).
-      var writing = all.filter(function (a) { return a.kind === "writing" || a.kind === "other"; });
-      var visual = all.filter(function (a) { return a.kind === "art" || a.kind === "photo"; });
+      var used = {};
+      feat.concat(others.filter(function (a) { return a.kind === "writing"; }).slice(0, 3)).forEach(function (a) { used[a.id] = true; });
+      var writing = all.filter(function (a) { return !used[a.id] && (a.kind === "writing" || a.kind === "other"); });
+      var visual = all.filter(function (a) { return a.kind === "art" || a.kind === "photo"; }).filter(function (a) { return !/cover|封面|封底/i.test(a.title); });
       parts = parts.concat(newsBlock("ar.secWriting", "article.html?kind=writing", writing));
       parts = parts.concat(reviewBlock("ar.secVisual", "article.html?kind=art", visual));
-      parts.push(secHead("ar.latest", "article.html"));
-      parts.push(el("ul", { class: "ar-list" }, all.slice(0, 5).map(row)));
       parts = parts.concat(issuesBlock(all));
       parts.push(joinStrip());
       root.replaceChildren.apply(root, parts.filter(Boolean));
@@ -435,7 +446,7 @@
             return [String(n), t("ar.issueN", { n: n })];
           })), issue, function (v) { issue = v; paint(); }) : null
         ]),
-        issue && FLIPBOOKS[issue] ? el("p", { class: "ar-actions" }, [el("a", { class: "ar-btn", href: flipHref(issue), text: t("ar.flipTitle", { n: issue }) + " →" })]) : null,
+        issue && FLIPBOOKS[issue] ? el("p", { class: "ar-actions" }, [el("a", { class: "ar-btn", href: flipHref(issue), text: t("ar.flipTitle", { n: issue }) + " →" })]) : el("div", { hidden: true }),
         hits.length ? el("ul", { class: "ar-list" }, hits.map(row)) : el("p", { class: "ar-msg", text: t(all.length ? "ar.noMatch" : "ar.none") })
       );
     }
@@ -462,7 +473,7 @@
     function paint() {
       document.title = t("ar.flipTitle", { n: n }) + " | Perspectives";
       root.replaceChildren(
-        el("nav", { class: "ar-crumbs", "aria-label": "Breadcrumb" }, [
+        el("nav", { class: "ar-crumbs", "aria-label": t("site.breadcrumb") }, [
           el("a", { href: "index.html", text: "Perspectives" }), " › ",
           el("a", { href: "article.html", text: t("ar.articles") }), " › ",
           el("a", { href: "article.html?issue=" + n, text: t("ar.issueN", { n: n }) })
@@ -470,11 +481,12 @@
         el("article", { class: "ar-read" }, [
           el("div", { class: "ar-read-head" }, [
             el("h1", { class: "ar-read-title", text: t("ar.flipTitle", { n: n }) }),
-            el("p", { class: "ar-read-stand", text: t("ar.flipNote") }),
-            el("p", { class: "ar-actions" }, [el("a", { class: "ar-btn", href: b.url, target: "_blank", rel: "noopener", text: t("ar.flipOpen") })])
+            el("p", { class: "ar-read-stand", text: t("ar.collectionNote") }),
+            el("p", { class: "ar-actions" }, [el("a", { class: "ar-btn", href: b.url + "&lang=" + lang(), target: "_blank", rel: "noopener", text: t("ar.flipOpen") }),
+              el("a", { class: "ar-btn ar-btn--ghost", href: "article.html?issue=" + n, text: t("ar.translatedContents") })])
           ]),
           el("div", { class: "ar-flip" }, [
-            el("iframe", { src: b.url, title: t("ar.flipTitle", { n: n }), allowfullscreen: "", allow: "fullscreen", loading: "lazy" })
+            el("iframe", { src: b.url + "&lang=" + lang(), title: t("ar.flipTitle", { n: n }), allowfullscreen: "", allow: "fullscreen", loading: "lazy" })
           ])
         ])
       );
@@ -492,8 +504,24 @@
     function paint() {
       document.title = a.title + " | Perspectives";
       var pdf = file(a.pdf_path);
+      var body = el("div", { class: "edition-body", lang: lang() });
+      if (Editions && a.edition) Editions.renderText(body, a.edition, lang());
+      var gallery = el("div", { class: "edition-gallery" });
+      (a.page_paths || []).forEach(function (path, index) {
+        var caption = a.edition && a.edition.pageCaptions && a.edition.pageCaptions[lang()] && a.edition.pageCaptions[lang()][index];
+        var label = t("ar.layoutPage", { n: a.edition && a.edition.source.pages[index] || index + 1 });
+        gallery.appendChild(el("figure", {}, [el("a", { href: file(path), target: "_blank", rel: "noopener", "aria-label": label }, [
+          el("img", { src: file(path), alt: caption || label, loading: "lazy" })]), el("figcaption", { text: caption || label })]));
+      });
+      var visual = a.kind === "art" || a.kind === "photo";
+      if ((a.page_paths || []).length === 1) gallery.classList.add("edition-gallery--single");
+      var original = visual ? el("section", { class: "edition-original edition-original--visual" }, [
+        el("h2", { text: t("ar.originalLayout") }), el("p", { class: "edition-source-note", text: t("ar.visualNote") }), gallery
+      ]) : el("details", { class: "edition-original" }, [
+        el("summary", { text: t("ar.originalLayout") }), el("p", { class: "edition-source-note", text: t("ar.originalNote") }), gallery
+      ]);
       root.replaceChildren(
-        el("nav", { class: "ar-crumbs", "aria-label": "Breadcrumb" }, [
+        el("nav", { class: "ar-crumbs", "aria-label": t("site.breadcrumb") }, [
           el("a", { href: "index.html", text: "Perspectives" }), " › ",
           el("a", { href: "article.html", text: t("ar.articles") })
         ]),
@@ -509,17 +537,12 @@
             a.standfirst ? el("p", { class: "ar-read-stand", text: a.standfirst }) : null,
             el("p", { class: "ar-actions" }, [
               el("a", { class: "ar-btn", href: pdf, target: "_blank", rel: "noopener", text: t("ar.open") }),
-              el("a", { class: "ar-btn ar-btn--ghost", href: file(a.pdf_path, a.title.replace(/[\\/:*?"<>|]+/g, " ") + ".pdf"), text: t("ar.download") })
+              el("a", { class: "ar-btn ar-btn--ghost", href: file(a.pdf_path, a.title.replace(/[\\/:*?"<>|]+/g, " ") + ".pdf"), download: a.title.replace(/[\\/:*?"<>|]+/g, " ") + ".pdf", text: t("ar.download") })
             ])
           ]),
-          // Phones cannot show a PDF inline reliably: there the cover links to it instead.
-          el("div", { class: "ar-pdf" }, [
-            el("object", { data: pdf + "#view=FitH", type: "application/pdf", "aria-label": a.title }, [
-              el("p", { class: "ar-msg" }, [el("a", { href: pdf, target: "_blank", rel: "noopener", text: t("ar.pdfHint") })])
-            ])
-          ]),
-          el("a", { class: "ar-pdf-cover", href: pdf, target: "_blank", rel: "noopener" }, [cover(a, "ar-read-cover")]),
-          el("p", { class: "ar-note", text: t("ar.pdfHint") })
+          visual ? original : body,
+          visual ? body : original,
+          el("p", { class: "edition-return" }, [el("a", { href: "article.html?issue=" + a.issue, text: t("ar.backIssue", { n: a.issue }) + " →" })])
         ])
       );
     }

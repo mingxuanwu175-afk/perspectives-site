@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Read the issue | Perspectives</title>
+  <link rel="stylesheet" href="css/flipbook.css?v=20261210-showcase5r2">
+  <script src="lang.js?v=20261210-showcase5r2" defer></script>
+  <script src="vendor/page-flip-2.0.7.js" defer></script>
+  <script src="js/flipbook.js?v=20261210-showcase5r2" defer></script>
+<link rel="stylesheet" href="css/showcase.css?v=20261228-nav1">
+</head>
+<body>
+  <main id="reader">
+    <h1 class="sr-only" id="reader-title">Perspectives</h1>
+    <div class="toolbar" aria-label="Reading controls">
+      <button type="button" id="previous" disabled>Previous</button>
+      <form id="jump">
+        <label for="page" id="page-label">Page</label>
+        <input id="page" type="number" inputmode="numeric" min="1" value="1" required>
+        <span id="total"></span>
+        <button type="submit" id="go">Go</button>
+      </form>
+      <button type="button" id="next" disabled>Next</button>
+      <a id="download" hidden>PDF</a>
+      <button type="button" id="fullscreen">Full screen</button>
+    </div>
+    <p id="message" role="status" aria-live="polite">Loading…</p>
+    <div class="stage"><div id="book" tabindex="0" aria-label="Magazine pages"></div></div>
+    <p class="page-links"><a id="large" target="_blank" rel="noopener" hidden>Open this page</a></p>
+  </main>
+<script src="js/site-copy.js?v=20261227-one2" defer></script>
+</body>
+</html>

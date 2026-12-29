@@ -201,7 +201,7 @@
       sel.disabled = true;
       sb.rpc("set_role", { target: p.id, new_role: sel.value }).then(function (r) {
         sel.disabled = false;
-        if (r.error) { note.textContent = r.error.message; sel.value = p.role; }
+        if (r.error) { note.textContent = I18N.error(r.error); sel.value = p.role; }
         else { p.role = sel.value; note.textContent = t("mg.changed"); }
       });
     });
@@ -312,7 +312,7 @@
 
   function fail(err) {
     meEl.replaceChildren();
-    app.replaceChildren(errorBox(t("mg.error", { msg: err && err.message ? err.message : String(err) })));
+    app.replaceChildren(errorBox(I18N.error(err)));
   }
 
   function boot() {

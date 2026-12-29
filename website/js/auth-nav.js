@@ -19,6 +19,8 @@
   };
   var NAME_KEY = "perspectives:nav-name";
   var ROLE_KEY = "perspectives:nav-role";
+  // Written by the submission pages: people invited there to edit or review.
+  var DESK_KEY = "perspectives:nav-desk";
   // The public Supabase settings (the key is publishable by design; the same
   // pair is in review.js). Used only to ask for the signed-in reader's role.
   var SUPABASE_URL = (/^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? "https://itnylaavtwmhvzepmxrt.supabase.co" : location.origin + "/sb");
@@ -78,6 +80,14 @@
     try {
       var v = JSON.parse(localStorage.getItem(ROLE_KEY) || "null");
       if (v && v.id === id && typeof v.role === "string" && v.role) return v.role;
+    } catch (e) { /* storage blocked */ }
+    return "";
+  }
+
+  function deskWay(id) {
+    try {
+      var v = JSON.parse(localStorage.getItem(DESK_KEY) || "null");
+      if (v && v.id === id && (v.way === "/desk" || v.way === "/review")) return v.way;
     } catch (e) { /* storage blocked */ }
     return "";
   }
@@ -155,10 +165,11 @@
     var out = [];
 
     // Editors and admins both review submissions, so both get the way in.
-    if (admin || editor) {
+    var way = (user && deskWay(user.id)) || (admin || editor ? "/desk" : "");
+    if (way) {
       out.push(divider("data-review-divider"));
       var review = document.createElement("a");
-      review.href = "review.html";
+      review.href = way;
       review.setAttribute("data-review-link", "");
       review.setAttribute("data-i18n", "nav.review");
       review.textContent = WORDS.en["nav.review"];
@@ -178,7 +189,10 @@
 
     out.push(divider("data-auth-divider"));
     var a = document.createElement("a");
-    a.href = "account.html";
+    // Signing in from a page brings the reader back to that page.
+    var page = location.pathname.split("/").pop() || "index.html";
+    a.href = user || /^(index|account|change_password)\.html$/.test(page) || !/\.html$/.test(page)
+      ? "account.html" : "account.html?next=" + encodeURIComponent(page + location.search);
     a.setAttribute("data-auth-link", "");
     if (user && name) {
       // No data-i18n on the name: a name must not be replaced by the "My
@@ -244,7 +258,7 @@
 
   window.PerspectivesAuthNav = { refresh: render, setName: setName, setRole: setRole };
   window.addEventListener("storage", function (e) {
-    if (!e.key || e.key === NAME_KEY || e.key === ROLE_KEY || /^sb-.+-auth-token$/.test(e.key)) render();
+    if (!e.key || e.key === NAME_KEY || e.key === ROLE_KEY || e.key === DESK_KEY || /^sb-.+-auth-token$/.test(e.key)) render();
   });
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", render); else render();
 })();

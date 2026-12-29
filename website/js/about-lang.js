@@ -14,7 +14,7 @@
   function go(file) {
     var here = global.location.pathname.split("/").pop();
     if (here === file) return;
-    global.location.replace(file);
+    global.location.replace(file + global.location.search + global.location.hash);
   }
 
   // Switching to Chinese from the English edition opens the Chinese page, and
@@ -29,4 +29,5 @@
   // A returning visitor whose saved language is Chinese should land on the
   // Chinese edition even when the English page was opened directly.
   if (page === "en" && root.lang === "zh") go(zhFile);
+  else if (page === "zh" && root.lang !== "zh") go(enFile);
 })(window);

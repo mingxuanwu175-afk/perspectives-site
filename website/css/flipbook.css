@@ -1,0 +1,26 @@
+:root { font: 16px/1.4 Arial, "Microsoft YaHei", sans-serif; color: #222; background: #f3f3f3; }
+* { box-sizing: border-box; }
+body { margin: 0; }
+#reader { padding: 12px; min-height: 100dvh; }
+.toolbar { display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap; }
+button, .toolbar a { font: inherit; color: #222; border: 1px solid #b8b8b8; background: #fff; padding: 9px 12px; min-height: 44px; cursor: pointer; text-decoration: none; }
+button:hover, .toolbar a:hover { background: #e6e6e6; }
+button:disabled { opacity: .45; cursor: default; }
+:focus-visible { outline: 3px solid #006699; outline-offset: 3px; }
+#jump { display: flex; align-items: center; gap: 8px; margin: 0; }
+#page { width: 64px; min-height: 44px; padding: 7px; font: inherit; border: 1px solid #888; }
+#message { text-align: center; margin: 8px 0; font-size: .9rem; min-height: 20px; }
+.stage { display: flex; align-items: center; justify-content: center; padding: 4px 0; overflow: hidden; }
+#book { margin: 0 auto; }
+#book[data-single="first"] { transform: translateX(-25%); }
+#book[data-single="last"] { transform: translateX(25%); }
+.book-page { background: #fff; }
+.book-page img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.page-links { text-align: center; margin: 8px 0; }
+.page-links a { color: #006699; display: inline-block; padding: 10px; min-height: 44px; }
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (max-width: 500px) {
+  #reader { padding: 8px; }
+  .toolbar { gap: 8px; }
+  .toolbar button, .toolbar a { padding: 9px; }
+}

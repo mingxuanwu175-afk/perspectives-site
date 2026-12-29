@@ -15,12 +15,25 @@
     { auth: { storageKey: "sb-itnylaavtwmhvzepmxrt-auth-token" } }
   );
   var HERE = location.origin + location.pathname;
-  // A page that needs a signed-in reader (contribution.html) sends
-  // ?next=contribution.html, so sign-in can hand the reader straight back.
-  // Only a local page name is accepted: no absolute URL, no "//", no "..".
+  // A page that needs a signed-in reader sends ?next=, so sign-in can hand the
+  // reader straight back. Only a page of this site is accepted: a local .html
+  // name, or an address of the submission pages (/zh/me/..., /desk). Kept for
+  // half an hour as well, because the links in e-mails and Google drop it.
   var NEXT = (function () {
-    var v = new URLSearchParams(location.search).get("next") || "";
-    return /^[A-Za-z0-9._-]+\.html(\?[^#]*)?$/.test(v) ? v : "";
+    var KEY = "perspectives:next", ok = function (v) {
+      return typeof v === "string" && (/^[A-Za-z0-9._-]+\.html(\?[^#]*)?$/.test(v)
+        || /^(\/(en|zh))?\/(submit|me|saved|following|inbox|settings|review|desk|join|ref)(\/[A-Za-z0-9_-]+)*\/?(\?[^#]*)?$/.test(v)) ? v : "";
+    };
+    var v = ok(new URLSearchParams(location.search).get("next") || "");
+    try {
+      if (v) localStorage.setItem(KEY, JSON.stringify({ to: v, at: Date.now() }));
+      else if (/access_token|[?&]code=/.test(location.hash + location.search)) {
+        var kept = JSON.parse(localStorage.getItem(KEY) || "null");
+        if (kept && Date.now() - kept.at < 18e5) v = ok(kept.to);
+      }
+      if (!v) localStorage.removeItem(KEY);
+    } catch (e) { /* storage blocked */ }
+    return v;
   })();
 
 
@@ -37,10 +50,11 @@
       "ac.resetSent": "Check your email: we sent you a link to choose a new password.",
       "ac.created": "Account created. Open the confirmation link we emailed you, then sign in.",
       "ac.toSubmit": "Sign in to submit your work. After signing in you will land back on the submission form.",
+      "ac.toDesk": "Sign in to open the editors' desk. After signing in you will land there.", "ac.prefs": "Notifications and profile", "ac.toBack": "Continue where you were after signing in.",
       "ac.toManage": "Sign in to manage people and roles. After signing in you will land back on the management page.",
       "ac.needEmail": "Please give your email address.",
-      "ac.hello": "Hello", "ac.mine": "My submissions", "ac.none": "You have not submitted anything with this account yet.",
-      "ac.submit": "Submit your work", "ac.review": "Open the review dashboard", "ac.signout": "Sign out",
+      "ac.hello": "Hello", "ac.new": "See my submissions and messages", "ac.mine": "Sent through the earlier form", "ac.none": "You have not submitted anything with this account yet.",
+      "ac.submit": "Submit your work", "ac.review": "Open the editors' desk", "ac.signout": "Sign out",
       "ac.nameLabel": "Edit nickname", "ac.saved": "Saved", "ac.passwordSaved": "Password changed successfully.", "ac.passwordChanged": "Password changed. Sign in with your new password.",
       "ac.err.match": "Passwords do not match.",
       "ac.err.confirm": "Your email is not confirmed yet. Open the link we emailed you, then sign in.",
@@ -62,10 +76,11 @@
       "ac.resetSent": "请查看邮箱：设置新密码的链接已发出。",
       "ac.created": "账号已建好。请打开邮箱里的验证链接，然后回来登录。",
       "ac.toSubmit": "登录后即可投稿。登录成功会直接回到投稿页面。",
+      "ac.toDesk": "登录后即可进入编辑部。登录成功会直接打开。", "ac.prefs": "通知和个人资料", "ac.toBack": "登录后会回到刚才那一页。",
       "ac.toManage": "登录后即可管理成员与角色。登录成功会直接回到管理页面。",
       "ac.needEmail": "请填写邮箱。",
-      "ac.hello": "你好", "ac.mine": "我的投稿", "ac.none": "这个账号还没有投过稿。",
-      "ac.submit": "去投稿", "ac.review": "打开审稿后台", "ac.signout": "退出登录",
+      "ac.hello": "你好", "ac.new": "查看我的投稿和消息", "ac.mine": "用旧表单投的稿", "ac.none": "这个账号还没有投过稿。",
+      "ac.submit": "去投稿", "ac.review": "去编辑部审稿", "ac.signout": "退出登录",
       "ac.nameLabel": "编辑昵称", "ac.saved": "已保存", "ac.passwordSaved": "密码修改成功。", "ac.passwordChanged": "密码修改成功，请用新密码登录。",
       "ac.err.match": "两次输入密码必须相同",
       "ac.err.confirm": "邮箱还没验证。请打开邮件里的链接，然后再登录。",
@@ -89,7 +104,7 @@
       "ac.toSubmit": "ログインすると投稿できます。ログイン後は投稿ページに戻ります。",
       "ac.toManage": "ログインするとメンバーと役割を管理できます。ログイン後は管理ページに戻ります。",
       "ac.needEmail": "メールアドレスを入力してください。",
-      "ac.hello": "こんにちは", "ac.mine": "自分の投稿", "ac.none": "このアカウントからの投稿はまだありません。",
+      "ac.hello": "こんにちは", "ac.new": "投稿とメッセージを見る", "ac.mine": "以前のフォームからの投稿", "ac.none": "このアカウントからの投稿はまだありません。",
       "ac.submit": "作品を投稿する", "ac.review": "審査ページを開く", "ac.signout": "ログアウト",
       "ac.nameLabel": "ニックネームを編集", "ac.saved": "保存しました", "ac.passwordSaved": "パスワードを変更しました。", "ac.passwordChanged": "パスワードを変更しました。新しいパスワードでログインしてください。",
       "ac.err.match": "パスワードが一致しません。",
@@ -114,7 +129,7 @@
       "ac.toSubmit": "로그인하면 투고할 수 있습니다. 로그인 후 투고 페이지로 돌아갑니다.",
       "ac.toManage": "로그인하면 멤버와 역할을 관리할 수 있습니다. 로그인 후 관리 페이지로 돌아갑니다.",
       "ac.needEmail": "이메일을 입력해 주세요.",
-      "ac.hello": "안녕하세요", "ac.mine": "내 투고", "ac.none": "이 계정으로 보낸 투고가 아직 없습니다.",
+      "ac.hello": "안녕하세요", "ac.new": "내 투고와 메시지 보기", "ac.mine": "이전 양식으로 보낸 투고", "ac.none": "이 계정으로 보낸 투고가 아직 없습니다.",
       "ac.submit": "작품 투고하기", "ac.review": "검토 페이지 열기", "ac.signout": "로그아웃",
       "ac.nameLabel": "닉네임 편집", "ac.saved": "저장됨", "ac.passwordSaved": "비밀번호가 변경되었습니다.", "ac.passwordChanged": "비밀번호를 변경했습니다. 새 비밀번호로 로그인해 주세요.",
       "ac.err.match": "비밀번호가 일치하지 않습니다.",
@@ -241,7 +256,7 @@
     b.addEventListener("click", function () {
       b.disabled = true;
       client.auth.signInWithOAuth({ provider: "google", options: { redirectTo: location.href } }).then(function (r) {
-        if (r.error) { b.disabled = false; if (msgNode) msgNode.textContent = r.error.message; }
+        if (r.error) { b.disabled = false; if (msgNode) msgNode.textContent = I18N.error(r.error); }
       });
     });
     return b;
@@ -354,8 +369,16 @@
   // Sign-in just succeeded on this page. When a guarded page sent us here,
   // leave at once for that page instead of showing the account overview.
   function afterAuth(user, note) {
-    if (NEXT) { location.replace(NEXT); return; }
+    if (NEXT) { try { localStorage.removeItem("perspectives:next"); } catch (e) { /* storage blocked */ } location.replace(NEXT); return; }
     signedIn(user, note);
+  }
+
+  function deskWay(id, role) {
+    try {
+      var v = JSON.parse(localStorage.getItem("perspectives:nav-desk") || "null");
+      if (v && v.id === id && (v.way === "/desk" || v.way === "/review")) return [v.way, "ac.review"];
+    } catch (e) { /* storage blocked */ }
+    return role === "editor" || role === "admin" ? ["/desk", "ac.review"] : null;
   }
 
   function signedIn(user, note) {
@@ -399,10 +422,11 @@
         note ? el("p", { class: "c-notice", i18n: note }) : null,
         el("h2", {}, [el("span", { i18n: "ac.hello" }), document.createTextNode(", " + (prof.username || user.email))]),
         el("p", { class: "c-hint", text: user.email }),
-        el("h3", { i18n: "ac.mine" }),
-        list,
-        el("p", {}, [el("a", { class: "c-link", href: "contribution.html", i18n: "ac.submit" })]),
-        (prof.role === "editor" || prof.role === "admin") ? el("p", {}, [el("a", { class: "c-link", href: "review.html", i18n: "ac.review" })]) : null,
+        el("ul", { class: "a-ways" }, [["/me", "ac.new"], ["/submit", "ac.submit"], [(I18N && I18N.current === "zh" ? "/zh" : "/en") + "/settings", "ac.prefs"], deskWay(user.id, prof.role)].filter(Boolean).map(function (w) {
+          return el("li", {}, [el("a", { href: w[0], i18n: w[1] })]);
+        })),
+        subs.length ? el("h3", { i18n: "ac.mine" }) : null,
+        subs.length ? list : null,
         el("div", { class: "c-field a-name" }, [el("label", { for: "ac-uname", i18n: "ac.nameLabel" }),
           el("div", { class: "c-linkrow" }, [name, saveName]), saved]),
         el("p", { class: "a-more" }, [el("a", { class: "c-ghost", href: "change_password.html", i18n: "ac.changePassword" })]),
@@ -431,6 +455,6 @@
     if (s && recovering) return resetView();
     if (s) return afterAuth(s.user, PW ? "ac.passwordSaved" : undefined);
     if (PW) return signinView("ac.passwordChanged");
-    signinView(NEXT ? (/^manage\.html/.test(NEXT) ? "ac.toManage" : "ac.toSubmit") : undefined);
+    signinView(!NEXT ? undefined : /^manage\.html/.test(NEXT) ? "ac.toManage" : /\/(desk|review)/.test(NEXT) ? "ac.toDesk" : /\/submit/.test(NEXT) ? "ac.toSubmit" : "ac.toBack");
   });
 })();

@@ -1,6 +1,88 @@
 {
-  "regions": ["sin1"],
+  "regions": [
+    "sin1"
+  ],
+  "redirects": [
+    {
+      "source": "/contribution.html",
+      "missing": [
+        {
+          "type": "query",
+          "key": "t"
+        }
+      ],
+      "destination": "/submit",
+      "permanent": false
+    }
+  ],
   "rewrites": [
-    { "source": "/sb/:path*", "destination": "https://itnylaavtwmhvzepmxrt.supabase.co/:path*" }
+    {
+      "source": "/sb/:path*",
+      "destination": "https://itnylaavtwmhvzepmxrt.supabase.co/:path*"
+    },
+    {
+      "source": "/submit",
+      "destination": "https://perspectives-submissions.vercel.app/submit"
+    },
+    {
+      "source": "/me",
+      "destination": "https://perspectives-submissions.vercel.app/me"
+    },
+    {
+      "source": "/review",
+      "destination": "https://perspectives-submissions.vercel.app/review"
+    },
+    {
+      "source": "/desk",
+      "destination": "https://perspectives-submissions.vercel.app/desk"
+    },
+    {
+      "source": "/zh",
+      "destination": "https://perspectives-submissions.vercel.app/zh"
+    },
+    {
+      "source": "/en",
+      "destination": "https://perspectives-submissions.vercel.app/en"
+    },
+    {
+      "source": "/P_mark_transparent.png",
+      "destination": "https://perspectives-submissions.vercel.app/P_mark_transparent.png"
+    },
+    {
+      "source": "/favicon_64.png",
+      "destination": "https://perspectives-submissions.vercel.app/favicon_64.png"
+    },
+    {
+      "source": "/zh/:path*",
+      "destination": "https://perspectives-submissions.vercel.app/zh/:path*"
+    },
+    {
+      "source": "/en/:path*",
+      "destination": "https://perspectives-submissions.vercel.app/en/:path*"
+    },
+    {
+      "source": "/submit/:path*",
+      "destination": "https://perspectives-submissions.vercel.app/submit/:path*"
+    },
+    {
+      "source": "/me/:path*",
+      "destination": "https://perspectives-submissions.vercel.app/me/:path*"
+    },
+    {
+      "source": "/review/:path*",
+      "destination": "https://perspectives-submissions.vercel.app/review/:path*"
+    },
+    {
+      "source": "/desk/:path*",
+      "destination": "https://perspectives-submissions.vercel.app/desk/:path*"
+    },
+    {
+      "source": "/assets/:path*",
+      "destination": "https://perspectives-submissions.vercel.app/assets/:path*"
+    },
+    {
+      "source": "/api/:path*",
+      "destination": "https://perspectives-submissions.vercel.app/api/:path*"
+    }
   ]
 }

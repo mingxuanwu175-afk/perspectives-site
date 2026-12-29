@@ -1,0 +1,16 @@
+[Unit]
+Description=Perspectives website
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=perspectives
+WorkingDirectory=/opt/perspectives
+EnvironmentFile=/etc/perspectives/site.env
+ExecStart=/usr/bin/node /opt/perspectives/deployment/server.mjs
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
