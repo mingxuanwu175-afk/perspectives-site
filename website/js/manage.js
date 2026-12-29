@@ -12,7 +12,7 @@
 (function () {
   "use strict";
 
-  var SUPABASE_URL = (/^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? "https://itnylaavtwmhvzepmxrt.supabase.co" : location.origin + "/sb");
+  var SUPABASE_URL = window.PerspectivesEnv.supabaseUrl;
   var SUPABASE_KEY = "sb_publishable_zrfDWNTiHJSEdaK4lxlo3Q_3vz08ZR_"; // public by design
   var sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, { auth: { storageKey: "sb-itnylaavtwmhvzepmxrt-auth-token" } });
 
@@ -30,6 +30,28 @@
       "mg.colUsername": "Username",
       "mg.colJoined": "Joined",
       "mg.colRole": "Role",
+      "mg.colActions": "Actions",
+      "mg.remove": "Remove",
+      "mg.you": "You",
+      "mg.removeTitle": "Remove this account?",
+      "mg.removeBody": "This permanently deletes {email}'s sign-in account and profile. It cannot be undone.",
+      "mg.removeCheck": "I understand this account will be permanently deleted.",
+      "mg.removeConfirm": "Remove account",
+      "mg.cancel": "Cancel",
+      "mg.removing": "Removing…",
+      "mg.removed": "Account removed.",
+      "mg.removeSelf": "You cannot remove your own account.",
+      "mg.err.self": "You cannot remove your own account.",
+      "mg.err.lastAdmin": "This is the last admin account. Promote another admin first.",
+      "mg.err.forbidden": "Only admins can remove accounts.",
+      "mg.err.notFound": "That account no longer exists.",
+      "mg.err.removeFailed": "The account could not be removed. Please try again.",
+      "mg.err.auth": "Sign in again to remove an account.",
+      "mg.err.setup": "Account removal is not set up on this server yet.",
+      "mg.err.method": "Use POST.",
+      "mg.err.action": "Unknown action.",
+      "mg.err.input": "That account id is not valid.",
+      "mg.err.generic": "Could not reach the server. Try again.",
       "mg.search": "Search by username or email",
       "mg.matches": "{n} of {total}",
       "mg.noMatch": "No member matches that search.",
@@ -53,6 +75,28 @@
       "mg.colUsername": "用户名",
       "mg.colJoined": "加入时间",
       "mg.colRole": "角色",
+      "mg.colActions": "操作",
+      "mg.remove": "移除",
+      "mg.you": "你",
+      "mg.removeTitle": "移除此账号？",
+      "mg.removeBody": "这会永久删除 {email} 的登录账号和资料，且无法撤销。",
+      "mg.removeCheck": "我明白此账号将被永久删除。",
+      "mg.removeConfirm": "移除账号",
+      "mg.cancel": "取消",
+      "mg.removing": "正在移除…",
+      "mg.removed": "账号已移除。",
+      "mg.removeSelf": "不能移除你自己的账号。",
+      "mg.err.self": "不能移除你自己的账号。",
+      "mg.err.lastAdmin": "这是最后一个管理员账号，请先提升另一位管理员。",
+      "mg.err.forbidden": "只有管理员可以移除账号。",
+      "mg.err.notFound": "该账号已不存在。",
+      "mg.err.removeFailed": "账号未能移除，请重试。",
+      "mg.err.auth": "登录状态已失效，请重新登录后再试。",
+      "mg.err.setup": "服务器尚未配置账号移除功能。",
+      "mg.err.method": "请使用 POST 请求。",
+      "mg.err.action": "未知操作。",
+      "mg.err.input": "账号 ID 无效。",
+      "mg.err.generic": "无法连接服务器，请重试。",
       "mg.search": "搜索用户名或邮箱",
       "mg.matches": "{n} / 共 {total} 人",
       "mg.noMatch": "没有匹配的成员。",
@@ -76,6 +120,28 @@
       "mg.colUsername": "ユーザー名",
       "mg.colJoined": "参加日",
       "mg.colRole": "役割",
+      "mg.colActions": "操作",
+      "mg.remove": "削除",
+      "mg.you": "あなた",
+      "mg.removeTitle": "このアカウントを削除しますか？",
+      "mg.removeBody": "{email} のログインアカウントとプロフィールを完全に削除します。元に戻せません。",
+      "mg.removeCheck": "このアカウントが完全に削除されることを理解しました。",
+      "mg.removeConfirm": "アカウントを削除",
+      "mg.cancel": "キャンセル",
+      "mg.removing": "削除中…",
+      "mg.removed": "アカウントを削除しました。",
+      "mg.removeSelf": "自分のアカウントは削除できません。",
+      "mg.err.self": "自分のアカウントは削除できません。",
+      "mg.err.lastAdmin": "最後の管理者アカウントです。先に別の管理者を設定してください。",
+      "mg.err.forbidden": "アカウントを削除できるのは管理者だけです。",
+      "mg.err.notFound": "そのアカウントは存在しません。",
+      "mg.err.removeFailed": "アカウントを削除できませんでした。もう一度お試しください。",
+      "mg.err.auth": "ログインの有効期限が切れました。再度ログインしてください。",
+      "mg.err.setup": "このサーバーではアカウント削除がまだ設定されていません。",
+      "mg.err.method": "POST を使用してください。",
+      "mg.err.action": "不明な操作です。",
+      "mg.err.input": "アカウント ID が正しくありません。",
+      "mg.err.generic": "サーバーに接続できません。もう一度お試しください。",
       "mg.search": "ユーザー名またはメールで検索",
       "mg.matches": "{n} / {total} 人",
       "mg.noMatch": "該当するメンバーはいません。",
@@ -99,6 +165,28 @@
       "mg.colUsername": "사용자 이름",
       "mg.colJoined": "가입일",
       "mg.colRole": "역할",
+      "mg.colActions": "작업",
+      "mg.remove": "삭제",
+      "mg.you": "나",
+      "mg.removeTitle": "이 계정을 삭제할까요?",
+      "mg.removeBody": "{email}의 로그인 계정과 프로필을 영구적으로 삭제합니다. 되돌릴 수 없습니다.",
+      "mg.removeCheck": "이 계정이 영구적으로 삭제됨을 이해합니다.",
+      "mg.removeConfirm": "계정 삭제",
+      "mg.cancel": "취소",
+      "mg.removing": "삭제 중…",
+      "mg.removed": "계정을 삭제했습니다.",
+      "mg.removeSelf": "자신의 계정은 삭제할 수 없습니다.",
+      "mg.err.self": "자신의 계정은 삭제할 수 없습니다.",
+      "mg.err.lastAdmin": "마지막 관리자 계정입니다. 먼저 다른 관리자를 지정하세요.",
+      "mg.err.forbidden": "관리자만 계정을 삭제할 수 있습니다.",
+      "mg.err.notFound": "해당 계정이 더 이상 존재하지 않습니다.",
+      "mg.err.removeFailed": "계정을 삭제하지 못했습니다. 다시 시도해 주세요.",
+      "mg.err.auth": "로그인이 만료되었습니다. 다시 로그인해 주세요.",
+      "mg.err.setup": "이 서버에는 계정 삭제 기능이 아직 설정되지 않았습니다.",
+      "mg.err.method": "POST를 사용하세요.",
+      "mg.err.action": "알 수 없는 작업입니다.",
+      "mg.err.input": "계정 ID가 올바르지 않습니다.",
+      "mg.err.generic": "서버에 연결하지 못했습니다. 다시 시도해 주세요.",
       "mg.search": "사용자 이름 또는 이메일 검색",
       "mg.matches": "{n} / 전체 {total}명",
       "mg.noMatch": "일치하는 멤버가 없습니다.",
@@ -192,6 +280,61 @@
 
   /* ---------------- people and roles ---------------- */
 
+  var peopleNotice = "";
+
+  function removeAccount(p) {
+    var errEl = el("p", { class: "r-error", role: "alert" });
+    var box = el("input", { type: "checkbox", id: "r-remove-ok" });
+    var cancel = el("button", { type: "button", class: "r-btn r-btn--ghost", text: t("mg.cancel") });
+    var confirm = el("button", { type: "button", class: "r-btn r-btn--danger", text: t("mg.removeConfirm"), disabled: true });
+    var dialog = el("dialog", { class: "r-dialog", "aria-labelledby": "r-remove-title" }, [
+      el("div", { class: "r-dialog__body" }, [
+        el("h2", { id: "r-remove-title", text: t("mg.removeTitle") }),
+        el("p", { text: t("mg.removeBody", { email: p.email || p.id }) }),
+        el("label", { class: "r-dialog__check", for: "r-remove-ok" }, [
+          box,
+          el("span", { text: t("mg.removeCheck") })
+        ]),
+        errEl
+      ]),
+      el("div", { class: "r-dialog__actions" }, [cancel, confirm])
+    ]);
+
+    box.addEventListener("change", function () { confirm.disabled = !box.checked; });
+    cancel.addEventListener("click", function () { dialog.close(); });
+    confirm.addEventListener("click", function () {
+      if (!box.checked) return;
+      confirm.disabled = true;
+      cancel.disabled = true;
+      confirm.textContent = t("mg.removing");
+      errEl.textContent = "";
+      getToken().then(function (token) {
+        return fetch("/api/admin-user", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Authorization: "Bearer " + token },
+          body: JSON.stringify({ action: "delete", user_id: p.id })
+        });
+      }).then(function (res) {
+        return res.json().catch(function () { return {}; }).then(function (data) {
+          if (!res.ok) throw data;
+          state.people = (state.people || []).filter(function (x) { return x.id !== p.id; });
+          peopleNotice = "mg.removed";
+          dialog.close();
+          render();
+        });
+      }).catch(function (err) {
+        errEl.textContent = err && err.key ? t(err.key) : t("mg.err.generic");
+        confirm.disabled = false;
+        cancel.disabled = false;
+        confirm.textContent = t("mg.removeConfirm");
+      });
+    });
+    dialog.addEventListener("close", function () { dialog.remove(); });
+    document.body.appendChild(dialog);
+    dialog.showModal();
+    box.focus();
+  }
+
   function memberRow(p) {
     var sel = el("select", { "aria-label": t("mg.roleFor", { email: p.email || p.id }) }, ROLE_CODES.map(function (code) {
       return el("option", { value: code, selected: code === p.role, text: roleName(code) });
@@ -209,7 +352,14 @@
       el("td", { text: p.email || "—" }),
       el("td", { text: p.username || "—" }),
       el("td", { class: "r-nowrap", text: when(p.created_at) }),
-      el("td", {}, [sel, " ", note])
+      el("td", {}, [sel, " ", note]),
+      el("td", {}, [
+        p.id === state.user.id
+          ? el("span", { class: "r-muted", text: t("mg.you"), title: t("mg.removeSelf") })
+          : el("button", { type: "button", class: "r-link r-danger", text: t("mg.remove"), on: { click: function () {
+              removeAccount(p);
+            } } })
+      ])
     ]);
   }
 
@@ -227,7 +377,7 @@
     function paint() {
       state.query = search.value;
       if (!people.length) {
-        tbody.replaceChildren(el("tr", {}, [el("td", { colspan: "4", class: "r-muted", text: "—" })]));
+        tbody.replaceChildren(el("tr", {}, [el("td", { colspan: "5", class: "r-muted", text: "—" })]));
         count.textContent = "";
         return;
       }
@@ -237,26 +387,32 @@
       });
       tbody.replaceChildren.apply(tbody, hits.length
         ? hits.map(memberRow)
-        : [el("tr", {}, [el("td", { colspan: "4", class: "r-muted", text: t("mg.noMatch") })])]);
+        : [el("tr", {}, [el("td", { colspan: "5", class: "r-muted", text: t("mg.noMatch") })])]);
       count.textContent = q ? t("mg.matches", { n: hits.length, total: people.length }) : "";
     }
 
     search.addEventListener("input", paint);
 
     var table = el("table", { class: "r-table" }, [
-      el("thead", {}, [el("tr", {}, [t("mg.colEmail"), t("mg.colUsername"), t("mg.colJoined"), t("mg.colRole")].map(function (h) {
+      el("thead", {}, [el("tr", {}, [t("mg.colEmail"), t("mg.colUsername"), t("mg.colJoined"), t("mg.colRole"), t("mg.colActions")].map(function (h) {
         return el("th", { text: h });
       }))]),
       tbody
     ]);
 
     paint();
-    return el("section", { class: "r-members" }, [
+    var head = [
       el("h1", { text: t("mg.heading") }),
-      el("p", { class: "r-muted", text: t("mg.hint") }),
+      el("p", { class: "r-muted", text: t("mg.hint") })
+    ];
+    if (peopleNotice) {
+      head.push(el("p", { class: "r-note", role: "status", text: t(peopleNotice) }));
+      peopleNotice = "";
+    }
+    return el("section", { class: "r-members" }, head.concat([
       el("div", { class: "r-members-tools" }, [search, count]),
       el("div", { class: "r-tablewrap" }, [table])
-    ]);
+    ]));
   }
 
   // Tabs: Articles; People (admins only); Join applications (editors and admins).
@@ -266,6 +422,10 @@
   var REC = window.PerspectivesRecruitmentAdmin;
   var recNode = document.createElement("div");
   var recMounted = false;
+  // Issues: the whole-issue PDFs that the public "read the issue" buttons open.
+  var ISS = window.PerspectivesIssuesAdmin;
+  var issNode = document.createElement("div");
+  var issMounted = false;
 
   function getToken() {
     return sb.auth.getSession().then(function (res) {
@@ -274,7 +434,7 @@
   }
 
   function tabsBar() {
-    var tabs = [["articles", "mg.tabArticles"]];
+    var tabs = [["articles", "mg.tabArticles"], ["issues", "mi.tab"]];
     if (state.role === "admin") tabs.push(["people", "mg.tabPeople"]);
     tabs.push(["recruitment", "mg.tabRecruitment"]);
     return el("div", { class: "r-tabs" }, tabs.map(function (tb) {
@@ -286,6 +446,13 @@
 
   function render() {
     header();
+    if (state.tab === "issues") {
+      app.replaceChildren(tabsBar(), issNode);
+      if (!ISS) return;
+      if (!issMounted) { issMounted = true; ISS.mount(issNode, { sb: sb, t: t, el: el, when: when }); }
+      else ISS.repaint();
+      return;
+    }
     if (state.tab === "people" && state.role === "admin") {
       app.replaceChildren(tabsBar(), rolesView());
       return;

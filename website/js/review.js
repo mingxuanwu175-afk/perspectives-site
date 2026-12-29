@@ -12,7 +12,7 @@
 (function () {
   "use strict";
 
-  var SUPABASE_URL = (/^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? "https://itnylaavtwmhvzepmxrt.supabase.co" : location.origin + "/sb");
+  var SUPABASE_URL = window.PerspectivesEnv.supabaseUrl;
   var SUPABASE_KEY = "sb_publishable_zrfDWNTiHJSEdaK4lxlo3Q_3vz08ZR_"; // public by design
   var sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, { auth: { storageKey: "sb-itnylaavtwmhvzepmxrt-auth-token" } });
 
