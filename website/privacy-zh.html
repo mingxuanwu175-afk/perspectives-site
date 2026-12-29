@@ -19,7 +19,7 @@
 .pv { max-width: 760px; line-height: 1.75; }
 .pv h2 { font-family: var(--serif); font-size: 1.3rem; margin: 28px 0 8px; }
 .pv-date { color: var(--muted); margin-top: -8px; }
-.pv ul { padding-left: 20px; }
+.pv ul, .pv ol { padding-left: 20px; }
 .pv li { margin-bottom: 8px; }
 .ar-main.pv a { text-decoration: underline; }
 </style>
@@ -57,7 +57,7 @@
 <!-- 主体部分 -->
 <main class="ar-main pv">
   <h1 class="ar-h1">隐私</h1>
-  <p class="pv-date">最后更新：2026 年 12 月 29 日</p>
+  <p class="pv-date">最后更新：2026 年 12 月 30 日</p>
 
   <p>Perspectives 是一本学生杂志。这一页说明本站会保存你的哪些信息、为什么保存，以及你可以要求我们做什么。</p>
 
@@ -76,14 +76,25 @@
   <p>只有 Perspectives 的编辑可以打开投稿、申请及其文件。未经你同意，我们不会发表任何内容。发表的作品会显示标题、你提供的署名，以及作品本身。</p>
 
   <h2>什么时候会用到 AI</h2>
-  <p>编辑审稿时，可能把作品正文和作品说明发给 Anthropic 的 Claude，用来检查文字。不会发你的名字和联系方式。你自己点“识别手写稿”时，那几页照片也会发给 Claude，用来转成文字。</p>
+  <p>只有你同意，编辑才会用 AI 帮忙处理你的作品。投稿时我们会问你，默认不用。以后想改，可以在“我的投稿”里打开那一篇来改。</p>
+  <p>你同意以后，编辑可能把作品和作品说明发给 Anthropic 的 Claude，用来检查文字和帮忙排版，不会用它改写或重画你的作品。我们不会把你的联系方式发给它。选“不可以”不影响录用。</p>
+  <p>你自己点“识别手写稿”时，那几页照片也会发给 Claude，用来转成文字。</p>
   <p>用不用你的作品，由编辑决定，不由 AI 决定。</p>
 
   <h2>存在哪里</h2>
   <p>存放在 Supabase（数据库、文件存储与登录）和 Vercel（网站本身）。通知邮件用谷歌的 Gmail 发送。两者都把数据保存在安全的服务器上，只有我们的编辑账号可以访问投稿与申请。</p>
 
+  <h2 id="close-account">怎么注销账号</h2>
+  <ol>
+    <li>想留底的话，先在<a href="/zh/settings?tab=data">个人设置</a>里点“下载我的数据”。</li>
+    <li>用你注册的邮箱写信给我们，标题写“注销账号”。地址在<a href="contact-zh.html">联系我们</a>页。</li>
+    <li>信里写清楚：只删账号，还是连投稿和已发表的作品一起删。</li>
+    <li>删完以后，我们会回信告诉你。</li>
+  </ol>
+  <p>账号删除后不能恢复。已经印出来的纸刊收不回来。</p>
+
   <h2>你可以做什么</h2>
-  <p>你可以随时在<a href="account.html">我的账号</a>页面修改名字。如果要删除账号、投稿、申请或已发表的作品，回复任何一封编辑发来的邮件即可，我们会为你处理。</p>
+  <p>你可以随时在<a href="account.html">我的账号</a>页面修改名字。如果只想删除某份投稿、申请或已发表的作品，回复任何一封编辑发来的邮件即可，我们会为你处理。</p>
 </main>
 
 <!-- 底栏 -->

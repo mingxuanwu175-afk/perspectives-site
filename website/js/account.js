@@ -54,7 +54,7 @@
       "ac.toManage": "Sign in to manage people and roles. After signing in you will land back on the management page.",
       "ac.needEmail": "Please give your email address.",
       "ac.hello": "Hello", "ac.new": "See my submissions and messages", "ac.mine": "Sent through the earlier form", "ac.none": "You have not submitted anything with this account yet.",
-      "ac.submit": "Submit your work", "ac.review": "Open the editors' desk", "ac.signout": "Sign out",
+      "ac.submit": "Submit your work", "ac.review": "Open the editors' desk", "ac.signout": "Sign out", "ac.close": "Close my account",
       "ac.nameLabel": "Edit nickname", "ac.saved": "Saved", "ac.passwordSaved": "Password changed successfully.", "ac.passwordChanged": "Password changed. Sign in with your new password.",
       "ac.err.match": "Passwords do not match.",
       "ac.err.confirm": "Your email is not confirmed yet. Open the link we emailed you, then sign in.",
@@ -80,7 +80,7 @@
       "ac.toManage": "登录后即可管理成员与角色。登录成功会直接回到管理页面。",
       "ac.needEmail": "请填写邮箱。",
       "ac.hello": "你好", "ac.new": "查看我的投稿和消息", "ac.mine": "用旧表单投的稿", "ac.none": "这个账号还没有投过稿。",
-      "ac.submit": "去投稿", "ac.review": "去编辑部审稿", "ac.signout": "退出登录",
+      "ac.submit": "去投稿", "ac.review": "去编辑部审稿", "ac.signout": "退出登录", "ac.close": "注销账号",
       "ac.nameLabel": "编辑昵称", "ac.saved": "已保存", "ac.passwordSaved": "密码修改成功。", "ac.passwordChanged": "密码修改成功，请用新密码登录。",
       "ac.err.match": "两次输入密码必须相同",
       "ac.err.confirm": "邮箱还没验证。请打开邮件里的链接，然后再登录。",
@@ -105,7 +105,7 @@
       "ac.toManage": "ログインするとメンバーと役割を管理できます。ログイン後は管理ページに戻ります。",
       "ac.needEmail": "メールアドレスを入力してください。",
       "ac.hello": "こんにちは", "ac.new": "投稿とメッセージを見る", "ac.mine": "以前のフォームからの投稿", "ac.none": "このアカウントからの投稿はまだありません。",
-      "ac.submit": "作品を投稿する", "ac.review": "審査ページを開く", "ac.signout": "ログアウト",
+      "ac.submit": "作品を投稿する", "ac.review": "審査ページを開く", "ac.signout": "ログアウト", "ac.close": "アカウントを削除",
       "ac.nameLabel": "ニックネームを編集", "ac.saved": "保存しました", "ac.passwordSaved": "パスワードを変更しました。", "ac.passwordChanged": "パスワードを変更しました。新しいパスワードでログインしてください。",
       "ac.err.match": "パスワードが一致しません。",
       "ac.err.confirm": "メールアドレスがまだ確認されていません。メールのリンクを開いてからログインしてください。",
@@ -130,7 +130,7 @@
       "ac.toManage": "로그인하면 멤버와 역할을 관리할 수 있습니다. 로그인 후 관리 페이지로 돌아갑니다.",
       "ac.needEmail": "이메일을 입력해 주세요.",
       "ac.hello": "안녕하세요", "ac.new": "내 투고와 메시지 보기", "ac.mine": "이전 양식으로 보낸 투고", "ac.none": "이 계정으로 보낸 투고가 아직 없습니다.",
-      "ac.submit": "작품 투고하기", "ac.review": "검토 페이지 열기", "ac.signout": "로그아웃",
+      "ac.submit": "작품 투고하기", "ac.review": "검토 페이지 열기", "ac.signout": "로그아웃", "ac.close": "계정 삭제",
       "ac.nameLabel": "닉네임 편집", "ac.saved": "저장됨", "ac.passwordSaved": "비밀번호가 변경되었습니다.", "ac.passwordChanged": "비밀번호를 변경했습니다. 새 비밀번호로 로그인해 주세요.",
       "ac.err.match": "비밀번호가 일치하지 않습니다.",
       "ac.err.confirm": "이메일 인증이 아직 안 됐습니다. 이메일의 링크를 연 다음 로그인해 주세요.",
@@ -432,7 +432,8 @@
         el("p", { class: "a-more" }, [el("a", { class: "c-ghost", href: "change_password.html", i18n: "ac.changePassword" })]),
         el("button", { type: "button", class: "c-ghost", i18n: "ac.signout", on: { click: function () {
           sb.auth.signOut().then(function () { location.href = HERE; });
-        } } })
+        } } }),
+        el("p", { class: "a-more" }, [el("a", { class: "a-link", href: (I18N && I18N.current === "zh" ? "privacy-zh.html" : "privacy.html") + "#close-account", i18n: "ac.close" })])
       );
     });
   }
