@@ -107,8 +107,8 @@
   Object.keys(words).forEach(function (lang) {
     Object.assign(i18n.translations[lang], words[lang]);
     i18n.translations[lang].copyright = lang === "zh"
-      ? "© " + new Date().getFullYear() + " Perspectives 学生杂志。保留所有权利。"
-      : "© " + new Date().getFullYear() + " Perspectives Student Magazine. All rights reserved.";
+      ? "© " + new Date().getFullYear() + " Perspectives 学生杂志（网站与版面设计）。作品版权归各位创作者所有。"
+      : "© " + new Date().getFullYear() + " Perspectives Student Magazine (site and design). Each work belongs to its creator.";
   });
   i18n.error = function (error) {
     var message = String(error && (error.message || error.error_description) || error || "");
