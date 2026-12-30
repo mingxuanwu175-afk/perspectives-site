@@ -25,11 +25,22 @@
       "mg.tabRecruitment": "Join applications",
       "mg.recUnavailable": "The recruitment tools could not be loaded. Reload the page and try again.",
       "mg.heading": "People and roles",
-      "mg.hint": "Everyone starts as a reader. Editors see submissions, change their status and download the files; admins can also change roles.",
+      "mg.hint": "Site editors manage articles and join applications; site admins also manage accounts. The review post is separate: it decides who may read submissions. Who does the first and the second reading is set under \"Assignments\" on the review desk.",
+      "mg.colSeat": "Review post",
+      "mg.seat.none": "None",
+      "mg.seat.editor": "Review editor",
+      "mg.seat.all": "every section",
+      "mg.seat.admin": "Technical administrator (cannot see submissions)",
+      "mg.seat.chief": "Editor-in-chief",
+      "mg.seat.many": "This person holds more than one post.",
+      "mg.seat.go": "Change it on the review desk",
+      "mg.seat.sure": "Let {who} read submissions?\n\nFirst ask them, on WeChat or in person, whether this account is really theirs.",
+      "mg.seatFor": "Review post of {email}",
+      "mg.seat.err": "Could not be saved. Reload the page and try again.",
       "mg.colEmail": "Email",
       "mg.colUsername": "Username",
       "mg.colJoined": "Joined",
-      "mg.colRole": "Role",
+      "mg.colRole": "Site role",
       "mg.colActions": "Actions",
       "mg.remove": "Remove",
       "mg.you": "You",
@@ -62,19 +73,30 @@
       "mg.error": "Something went wrong: {msg}",
       "mg.role.reader": "Reader",
       "mg.role.writer": "Writer",
-      "mg.role.editor": "Editor",
-      "mg.role.admin": "Admin"
+      "mg.role.editor": "Site editor",
+      "mg.role.admin": "Site admin"
     },
     zh: {
       "mg.title": "管理 | Perspectives",
       "mg.tabRecruitment": "申请加入成员",
       "mg.recUnavailable": "招募工具未能加载。请刷新页面后重试。",
       "mg.heading": "成员与角色",
-      "mg.hint": "每个人默认都是读者。编辑可以查看投稿、修改状态并下载文件；管理员还可以调整角色。",
+      "mg.hint": "“网站职位”管官网：网站编辑管文章和加入申请，网站管理员还能管账号。“审稿职位”是另一回事，决定谁能看投稿。谁初审、谁复审，在审稿平台的“分工”里定。",
+      "mg.colSeat": "审稿职位",
+      "mg.seat.none": "不参与审稿",
+      "mg.seat.editor": "审稿编辑",
+      "mg.seat.all": "全部板块",
+      "mg.seat.admin": "技术管理员（看不到稿子）",
+      "mg.seat.chief": "主编",
+      "mg.seat.many": "这个人有不止一个审稿职位。",
+      "mg.seat.go": "去审稿平台改",
+      "mg.seat.sure": "让 {who} 看投稿吗？\n\n先在微信上或当面问一句，确认这个账号真的是本人的。",
+      "mg.seatFor": "{email} 的审稿职位",
+      "mg.seat.err": "没有保存成功，请刷新页面再试。",
       "mg.colEmail": "邮箱",
       "mg.colUsername": "用户名",
       "mg.colJoined": "加入时间",
-      "mg.colRole": "角色",
+      "mg.colRole": "网站职位",
       "mg.colActions": "操作",
       "mg.remove": "移除",
       "mg.you": "你",
@@ -107,19 +129,30 @@
       "mg.error": "出错了：{msg}",
       "mg.role.reader": "读者",
       "mg.role.writer": "作者",
-      "mg.role.editor": "编辑",
-      "mg.role.admin": "管理员"
+      "mg.role.editor": "网站编辑",
+      "mg.role.admin": "网站管理员"
     },
     ja: {
       "mg.title": "管理 | Perspectives",
       "mg.tabRecruitment": "参加応募",
       "mg.recUnavailable": "募集ツールを読み込めませんでした。ページを再読み込みしてください。",
       "mg.heading": "メンバーと役割",
-      "mg.hint": "全員が最初は読者です。編集者は投稿の閲覧・ステータス変更・ファイルのダウンロードができ、管理者は役割も変更できます。",
+      "mg.hint": "「サイトの役割」は記事と応募の管理、「審査の役割」は投稿を読める人を決めます。",
+      "mg.colSeat": "審査の役割",
+      "mg.seat.none": "なし",
+      "mg.seat.editor": "審査編集者",
+      "mg.seat.all": "すべての部門",
+      "mg.seat.admin": "技術管理者（投稿は見られません）",
+      "mg.seat.chief": "編集長",
+      "mg.seat.many": "複数の審査の役割があります。",
+      "mg.seat.go": "審査ページで変更",
+      "mg.seat.sure": "{who} に投稿を見せますか？\n\n先に本人のアカウントか確認してください。",
+      "mg.seatFor": "{email} の審査の役割",
+      "mg.seat.err": "保存できませんでした。ページを再読み込みしてください。",
       "mg.colEmail": "メールアドレス",
       "mg.colUsername": "ユーザー名",
       "mg.colJoined": "参加日",
-      "mg.colRole": "役割",
+      "mg.colRole": "サイトの役割",
       "mg.colActions": "操作",
       "mg.remove": "削除",
       "mg.you": "あなた",
@@ -152,19 +185,30 @@
       "mg.error": "エラーが発生しました：{msg}",
       "mg.role.reader": "読者",
       "mg.role.writer": "投稿者",
-      "mg.role.editor": "編集者",
-      "mg.role.admin": "管理者"
+      "mg.role.editor": "サイト編集者",
+      "mg.role.admin": "サイト管理者"
     },
     ko: {
       "mg.title": "관리 | Perspectives",
       "mg.tabRecruitment": "참여 지원",
       "mg.recUnavailable": "채용 도구를 불러오지 못했습니다. 페이지를 새로고침한 뒤 다시 시도해 주세요.",
       "mg.heading": "멤버와 역할",
-      "mg.hint": "모든 사용자는 독자로 시작합니다. 편집자는 투고를 보고 상태를 바꾸며 파일을 내려받을 수 있고, 관리자는 역할도 바꿀 수 있습니다.",
+      "mg.hint": "“사이트 역할”은 글과 지원서를 관리하고, “심사 역할”은 누가 투고를 볼 수 있는지 정합니다.",
+      "mg.colSeat": "심사 역할",
+      "mg.seat.none": "없음",
+      "mg.seat.editor": "심사 편집자",
+      "mg.seat.all": "모든 부문",
+      "mg.seat.admin": "기술 관리자(투고를 볼 수 없음)",
+      "mg.seat.chief": "편집장",
+      "mg.seat.many": "심사 역할이 둘 이상입니다.",
+      "mg.seat.go": "심사 페이지에서 변경",
+      "mg.seat.sure": "{who}에게 투고를 보여 줄까요?\n\n먼저 본인 계정이 맞는지 확인하세요.",
+      "mg.seatFor": "{email}의 심사 역할",
+      "mg.seat.err": "저장하지 못했습니다. 페이지를 새로 고치세요.",
       "mg.colEmail": "이메일",
       "mg.colUsername": "사용자 이름",
       "mg.colJoined": "가입일",
-      "mg.colRole": "역할",
+      "mg.colRole": "사이트 역할",
       "mg.colActions": "작업",
       "mg.remove": "삭제",
       "mg.you": "나",
@@ -197,8 +241,8 @@
       "mg.error": "문제가 발생했습니다: {msg}",
       "mg.role.reader": "독자",
       "mg.role.writer": "작성자",
-      "mg.role.editor": "편집자",
-      "mg.role.admin": "관리자"
+      "mg.role.editor": "사이트 편집자",
+      "mg.role.admin": "사이트 관리자"
     }
   };
 
@@ -234,7 +278,7 @@
 
   var app = document.getElementById("app");
   var meEl = document.getElementById("me");
-  var state = { user: null, role: null, people: null, query: "", tab: "articles" };
+  var state = { user: null, role: null, people: null, query: "", tab: "articles", desk: null };
 
   function el(tag, attrs, kids) {
     var n = document.createElement(tag);
@@ -335,6 +379,55 @@
     box.focus();
   }
 
+  /* ---------------- the review post: who may read submissions (kept by the submission pages) ---------------- */
+
+  async function deskApi(method, path, data) {
+    var s = (await sb.auth.getSession()).data.session;
+    var r = await fetch("/api/" + path, { method: method, headers: { Authorization: "Bearer " + (s ? s.access_token : ""), "Content-Type": "application/json" }, body: data ? JSON.stringify(data) : undefined });
+    if (!r.ok) throw new Error(String(r.status));
+    return (await r.json()).data;
+  }
+  // Shown to those who have a post at the desk themselves; changed only by the editor-in-chief.
+  function loadDesk() {
+    Promise.all([deskApi("GET", "me"), deskApi("GET", "desk/team"), deskApi("GET", "sections")]).then(function (d) {
+      var of = {};
+      d[1].people.forEach(function (x) { of[x.id] = x.roles; });
+      state.desk = { chief: d[0].chief, of: of, sections: d[2] };
+      if (state.tab === "people") render();
+    }).catch(function () { state.desk = null; });
+  }
+  function sectionName(id) {
+    var s = state.desk.sections.filter(function (x) { return x.id === id; })[0];
+    return !id ? t("mg.seat.all") : s ? (lang() === "zh" ? s.name_zh : s.name_en) : "?";
+  }
+  function seatName(code) {
+    var p = code.split(":");
+    return p[0] === "editor" ? t("mg.seat.editor") + " · " + sectionName(p[1]) : t("mg.seat." + p[0]);
+  }
+  function seatCell(p) {
+    var have = state.desk.of[p.id] || [];
+    var codes = have.map(function (r) { return r.role === "editor" && !r.role_id ? "editor:" + (r.section_id || "") : r.role; });
+    var plain = have.every(function (r) { return !r.role_id && r.role !== "reviewer"; });
+    var names = codes.map(function (c, i) { return have[i].role_id || c === "reviewer" ? t("mg.seat.editor") : seatName(c); }).join(" + ");
+    if (codes.indexOf("chief") >= 0) names = seatName("chief");
+    if (!state.desk.chief || p.id === state.user.id) return el("td", { text: names || t("mg.seat.none") });
+    if (have.length > 1 || !plain) return el("td", { title: t("mg.seat.many") }, [names + " ", el("a", { href: (lang() === "zh" ? "/zh" : "/en") + "/desk/team", text: t("mg.seat.go") })]);
+    var now = codes[0] || "none";
+    var all = ["none", "editor:"].concat(state.desk.sections.map(function (s) { return "editor:" + s.id; }), ["admin", "chief"]);
+    var sel = el("select", { "aria-label": t("mg.seatFor", { email: p.email || p.id }) }, all.map(function (c) { return el("option", { value: c, selected: c === now, text: seatName(c) }); }));
+    var note = el("span", { class: "r-muted", role: "status" });
+    sel.addEventListener("change", function () {
+      var c = sel.value.split(":");
+      if ((c[0] === "editor" || c[0] === "chief") && !window.confirm(t("mg.seat.sure", { who: (p.username || "—") + " (" + p.email + ")" }))) { sel.value = now; return; }
+      sel.disabled = true;
+      deskApi("PUT", "desk/people/" + p.id + "/seat", { seat: c[0], section_id: c[1] || undefined }).then(function () {
+        now = sel.value; note.textContent = t("mg.changed");
+        state.desk.of[p.id] = c[0] === "none" ? [] : [{ role: c[0], section_id: c[1] || null, role_id: null }];
+      }).catch(function () { sel.value = now; note.textContent = t("mg.seat.err"); }).then(function () { sel.disabled = false; });
+    });
+    return el("td", {}, [sel, " ", note]);
+  }
+
   function memberRow(p) {
     var sel = el("select", { "aria-label": t("mg.roleFor", { email: p.email || p.id }) }, ROLE_CODES.map(function (code) {
       return el("option", { value: code, selected: code === p.role, text: roleName(code) });
@@ -353,6 +446,7 @@
       el("td", { text: p.username || "—" }),
       el("td", { class: "r-nowrap", text: when(p.created_at) }),
       el("td", {}, [sel, " ", note]),
+      state.desk ? seatCell(p) : null,
       el("td", {}, [
         p.id === state.user.id
           ? el("span", { class: "r-muted", text: t("mg.you"), title: t("mg.removeSelf") })
@@ -377,7 +471,7 @@
     function paint() {
       state.query = search.value;
       if (!people.length) {
-        tbody.replaceChildren(el("tr", {}, [el("td", { colspan: "5", class: "r-muted", text: "—" })]));
+        tbody.replaceChildren(el("tr", {}, [el("td", { colspan: "6", class: "r-muted", text: "—" })]));
         count.textContent = "";
         return;
       }
@@ -387,14 +481,14 @@
       });
       tbody.replaceChildren.apply(tbody, hits.length
         ? hits.map(memberRow)
-        : [el("tr", {}, [el("td", { colspan: "5", class: "r-muted", text: t("mg.noMatch") })])]);
+        : [el("tr", {}, [el("td", { colspan: "6", class: "r-muted", text: t("mg.noMatch") })])]);
       count.textContent = q ? t("mg.matches", { n: hits.length, total: people.length }) : "";
     }
 
     search.addEventListener("input", paint);
 
     var table = el("table", { class: "r-table" }, [
-      el("thead", {}, [el("tr", {}, [t("mg.colEmail"), t("mg.colUsername"), t("mg.colJoined"), t("mg.colRole"), t("mg.colActions")].map(function (h) {
+      el("thead", {}, [el("tr", {}, [t("mg.colEmail"), t("mg.colUsername"), t("mg.colJoined"), t("mg.colRole")].concat(state.desk ? [t("mg.colSeat")] : [], [t("mg.colActions")]).map(function (h) {
         return el("th", { text: h });
       }))]),
       tbody
@@ -501,6 +595,7 @@
           localStorage.setItem("perspectives:nav-role", JSON.stringify({ id: user.id, role: state.role }));
         } catch (e) { /* storage blocked */ }
         if (state.role !== "admin") { state.people = []; render(); return; }
+        loadDesk();
         return sb.from("profiles").select("id,email,username,role,created_at").order("created_at").then(function (res) {
           if (res.error) { fail(res.error); return; }
           state.people = res.data || [];

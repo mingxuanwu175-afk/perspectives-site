@@ -378,7 +378,7 @@
       var v = JSON.parse(localStorage.getItem("perspectives:nav-desk") || "null");
       if (v && v.id === id && (v.way === "/desk" || v.way === "/review")) return [v.way, "ac.review"];
     } catch (e) { /* storage blocked */ }
-    return role === "editor" || role === "admin" ? ["/desk", "ac.review"] : null;
+    return null;
   }
 
   function signedIn(user, note) {

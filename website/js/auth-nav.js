@@ -12,10 +12,10 @@
 (function () {
   "use strict";
   var WORDS = {
-    en: { "nav.signin": "Sign in", "nav.account": "My account", "nav.review": "Review", "nav.manage": "Manage", "nav.admin": "Admin", "nav.editor": "Editor" },
-    zh: { "nav.signin": "登录", "nav.account": "我的账号", "nav.review": "审稿", "nav.manage": "管理", "nav.admin": "管理员", "nav.editor": "编辑" },
-    ja: { "nav.signin": "ログイン", "nav.account": "マイアカウント", "nav.review": "レビュー", "nav.manage": "管理", "nav.admin": "管理者", "nav.editor": "編集者" },
-    ko: { "nav.signin": "로그인", "nav.account": "내 계정", "nav.review": "검토", "nav.manage": "관리", "nav.admin": "관리자", "nav.editor": "편집자" }
+    en: { "nav.signin": "Sign in", "nav.account": "My account", "nav.review": "Review", "nav.manage": "Manage", "nav.admin": "Site admin", "nav.editor": "Site editor" },
+    zh: { "nav.signin": "登录", "nav.account": "我的账号", "nav.review": "审稿", "nav.manage": "管理", "nav.admin": "网站管理员", "nav.editor": "网站编辑" },
+    ja: { "nav.signin": "ログイン", "nav.account": "マイアカウント", "nav.review": "レビュー", "nav.manage": "管理", "nav.admin": "サイト管理者", "nav.editor": "サイト編集者" },
+    ko: { "nav.signin": "로그인", "nav.account": "내 계정", "nav.review": "검토", "nav.manage": "관리", "nav.admin": "사이트 관리자", "nav.editor": "사이트 편집자" }
   };
   var NAME_KEY = "perspectives:nav-name";
   var ROLE_KEY = "perspectives:nav-role";
@@ -137,6 +137,23 @@
       .then(function () { asking[id] = false; });
   }
 
+  // Asked once in each tab, so that a new post shows up without a first visit to the submission pages.
+  function askDesk(id, session) {
+    try { if (sessionStorage.getItem(DESK_KEY) === id) return; } catch (e) { return; }
+    if (!session || !session.access_token || !window.fetch || !tokenFresh(session)) return;
+    sessionStorage.setItem(DESK_KEY, id);
+    fetch("/api/me", { headers: { Authorization: "Bearer " + session.access_token } })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) {
+        var me = d && d.data;
+        if (!me || me.id !== id) return;
+        var way = me.desk || me.admin ? "/desk" : me.reviewer ? "/review" : "", had = deskWay(id);
+        localStorage.setItem(DESK_KEY, JSON.stringify({ id: id, way: way }));
+        if (way !== had) render();
+      })
+      .catch(function () { /* offline: the cache, if any, still stands */ });
+  }
+
   function divider(attr) {
     var d = document.createElement("div");
     d.className = "nav-sep";
@@ -164,8 +181,9 @@
     var before = nav.querySelector("#langSwitch");
     var out = [];
 
-    // Editors and admins both review submissions, so both get the way in.
-    var way = (user && deskWay(user.id)) || (admin || editor ? "/desk" : "");
+    // Only those with a review post get the way in. A role on the site is something else.
+    if (user) askDesk(user.id, s);
+    var way = user ? deskWay(user.id) : "";
     if (way) {
       out.push(divider("data-review-divider"));
       var review = document.createElement("a");
