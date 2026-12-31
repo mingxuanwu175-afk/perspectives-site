@@ -31,10 +31,12 @@
       "mg.seat.editor": "Review editor",
       "mg.seat.all": "every section",
       "mg.seat.admin": "Technical administrator (cannot see submissions)",
+      "mg.seat.admin+": "Technical administrator (cannot see submissions), may give review posts",
       "mg.seat.chief": "Editor-in-chief",
       "mg.seat.many": "This person holds more than one post.",
       "mg.seat.go": "Change it on the review desk",
       "mg.seat.sure": "Let {who} read submissions?\n\nFirst ask them, on WeChat or in person, whether this account is really theirs.",
+      "mg.seat.sureGives": "Let {who} decide who may read submissions?\n\nThey can give any review post except editor-in-chief, but not to themselves.",
       "mg.seatFor": "Review post of {email}",
       "mg.seat.err": "Could not be saved. Reload the page and try again.",
       "mg.colEmail": "Email",
@@ -87,10 +89,12 @@
       "mg.seat.editor": "审稿编辑",
       "mg.seat.all": "全部板块",
       "mg.seat.admin": "技术管理员（看不到稿子）",
+      "mg.seat.admin+": "技术管理员（看不到稿子），可以分审稿职位",
       "mg.seat.chief": "主编",
       "mg.seat.many": "这个人有不止一个审稿职位。",
       "mg.seat.go": "去审稿平台改",
       "mg.seat.sure": "让 {who} 看投稿吗？\n\n先在微信上或当面问一句，确认这个账号真的是本人的。",
+      "mg.seat.sureGives": "让 {who} 决定谁能看投稿吗？\n\n除了主编，别的审稿职位都能给，但不能给自己。",
       "mg.seatFor": "{email} 的审稿职位",
       "mg.seat.err": "没有保存成功，请刷新页面再试。",
       "mg.colEmail": "邮箱",
@@ -387,12 +391,12 @@
     if (!r.ok) throw new Error(String(r.status));
     return (await r.json()).data;
   }
-  // Shown to those who have a post at the desk themselves; changed only by the editor-in-chief.
+  // Shown to those who have a post at the desk themselves; changed by the editor-in-chief, or by an administrator the chief lets do it.
   function loadDesk() {
     Promise.all([deskApi("GET", "me"), deskApi("GET", "desk/team"), deskApi("GET", "sections")]).then(function (d) {
       var of = {};
       d[1].people.forEach(function (x) { of[x.id] = x.roles; });
-      state.desk = { chief: d[0].chief, of: of, sections: d[2] };
+      state.desk = { chief: d[0].chief, gives: d[0].gives, of: of, sections: d[2] };
       if (state.tab === "people") render();
     }).catch(function () { state.desk = null; });
   }
@@ -406,23 +410,27 @@
   }
   function seatCell(p) {
     var have = state.desk.of[p.id] || [];
-    var codes = have.map(function (r) { return r.role === "editor" && !r.role_id ? "editor:" + (r.section_id || "") : r.role; });
+    var codes = have.map(function (r) { return r.role === "editor" && !r.role_id ? "editor:" + (r.section_id || "") : r.role === "admin" && r.gives ? "admin+" : r.role; });
     var plain = have.every(function (r) { return !r.role_id && r.role !== "reviewer"; });
     var names = codes.map(function (c, i) { return have[i].role_id || c === "reviewer" ? t("mg.seat.editor") : seatName(c); }).join(" + ");
     if (codes.indexOf("chief") >= 0) names = seatName("chief");
-    if (!state.desk.chief || p.id === state.user.id) return el("td", { text: names || t("mg.seat.none") });
+    // Someone the chief trusts with this cannot touch the chief, or another one so trusted.
+    var may = state.desk.chief || (state.desk.gives && plain && have.length < 2 && !have.some(function (r) { return r.role === "chief" || r.gives; }));
+    if (!may || p.id === state.user.id) return el("td", { text: names || t("mg.seat.none") });
     if (have.length > 1 || !plain) return el("td", { title: t("mg.seat.many") }, [names + " ", el("a", { href: (lang() === "zh" ? "/zh" : "/en") + "/desk/team", text: t("mg.seat.go") })]);
     var now = codes[0] || "none";
-    var all = ["none", "editor:"].concat(state.desk.sections.map(function (s) { return "editor:" + s.id; }), ["admin", "chief"]);
+    var all = ["none", "editor:"].concat(state.desk.sections.map(function (s) { return "editor:" + s.id; }), ["admin"], state.desk.chief ? ["admin+", "chief"] : []);
     var sel = el("select", { "aria-label": t("mg.seatFor", { email: p.email || p.id }) }, all.map(function (c) { return el("option", { value: c, selected: c === now, text: seatName(c) }); }));
     var note = el("span", { class: "r-muted", role: "status" });
     sel.addEventListener("change", function () {
       var c = sel.value.split(":");
       if ((c[0] === "editor" || c[0] === "chief") && !window.confirm(t("mg.seat.sure", { who: (p.username || "—") + " (" + p.email + ")" }))) { sel.value = now; return; }
+      var gives = c[0] === "admin+", seat = gives ? "admin" : c[0];
+      if (gives && !window.confirm(t("mg.seat.sureGives", { who: (p.username || "—") + " (" + p.email + ")" }))) { sel.value = now; return; }
       sel.disabled = true;
-      deskApi("PUT", "desk/people/" + p.id + "/seat", { seat: c[0], section_id: c[1] || undefined }).then(function () {
+      deskApi("PUT", "desk/people/" + p.id + "/seat", { seat: seat, section_id: c[1] || undefined, gives: gives }).then(function () {
         now = sel.value; note.textContent = t("mg.changed");
-        state.desk.of[p.id] = c[0] === "none" ? [] : [{ role: c[0], section_id: c[1] || null, role_id: null }];
+        state.desk.of[p.id] = c[0] === "none" ? [] : [{ role: seat, section_id: c[1] || null, role_id: null, gives: gives }];
       }).catch(function () { sel.value = now; note.textContent = t("mg.seat.err"); }).then(function () { sel.disabled = false; });
     });
     return el("td", {}, [sel, " ", note]);
