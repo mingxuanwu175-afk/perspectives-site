@@ -1,5 +1,5 @@
 /* Review dashboard (review.html): a working tool, plain and dense. */
-:root { --paper: #FFFFFF; --paper-2: #FFFFFF; --ink: #222222; --muted: #555555; --line: #DADADA; --soft: #F3F3F3; --accent: #111111; --accent-dark: #000000; --crimson: #000000; --ivory: #F4F4F4; --bad: #8A2B2B; }
+:root { --paper: #FFFFFF; --paper-2: #FFFFFF; --ink: #222222; --muted: #555555; --line: #DADADA; --soft: #F3F3F3; --accent: #111111; --accent-dark: #000000; --crimson: #000000; --ivory: #F4F4F4; --bad: #1f1f1f; }
 * { box-sizing: border-box; }
 /* css/style.css centres the body in a grid for the reading pages; this page
    uses the same header but lays the rest of the page out normally. */
