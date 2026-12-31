@@ -262,6 +262,12 @@ body{
     place-items:center;
     text-align:center;
 }
+/* A white sheet on a grey ground. Only where the window is wider than the sheet; a phone shows the sheet alone.
+   The sheet is a little wider than the widest page (1200px), so no page has to change. */
+@media screen and (min-width: 1320px){
+    html{ background-color: #F0F0F0; }
+    body{ background: #F0F0F0 linear-gradient(var(--paper), var(--paper)) center top / 1230px 100% repeat-y; }
+}
 a{
     text-decoration:none;
     color:var(--oxblood);

@@ -60,6 +60,7 @@ html[lang="zh"] .account-story h1 { max-width: 8em; }
 .ar-btn--ghost { background: transparent; color: #29251f; border-color: #b9b0a2; }
 .ar-btn--ghost:hover { background: var(--site-paper); color: #29251f; }
 footer { border-top: 1px solid var(--site-edge); background: var(--site-paper); padding: 0; }
+@media screen and (min-width: 1320px) { footer { background: #F0F0F0; } } /* the same grey as the ground beside the sheet */
 footer .footer-content { width: min(1140px, calc(100% - 48px)); margin: 0 auto; padding: 36px 0 24px; display: grid; grid-template-columns: 1fr auto; gap: 18px 36px; align-items: end; text-align: left; }
 .footer-about { grid-column: 1 / -1; }
 .footer-brand { font-family: var(--serif, Georgia, serif); font-size: 1.7rem; text-decoration: none; color: var(--ink, #222); }
