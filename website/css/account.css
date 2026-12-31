@@ -10,7 +10,7 @@
 .a-switch {
   position: relative; display: grid; grid-template-columns: 1fr 1fr;
   margin: 0 0 28px; padding: 3px; box-sizing: border-box;
-  background: #F1ECE2; border-radius: 999px;
+  background: #F2F2F2; border-radius: 999px;
   /* Drawn as a shadow so the pill's 50% maths uses the full box width and the
      thumb ends up inset by exactly the same 3px on both sides. */
   box-shadow: inset 0 0 0 1px var(--line);
@@ -68,7 +68,7 @@
 /* "Change password" on the account page is a link that borrows the ghost
    button's look, so it matches "Save" and "Sign out" beside it. */
 a.c-ghost { display: inline-block; text-align: center; text-decoration: none; }
-a.c-ghost:hover { background: #F1ECE2; }
+a.c-ghost:hover { background: #F2F2F2; }
 
 /* change_password.html: the same card as #account, built by js/change-password.js. */
 #change-password { width: min(360px, 100vw - 40px); box-sizing: border-box; padding: 40px 20px 64px; text-align: left; align-self: start; }
@@ -77,7 +77,7 @@ a.c-ghost:hover { background: #F1ECE2; }
 #change-password .c-send { min-width: 180px; }
 #change-password .c-hint { margin: 0 0 20px; }
 #change-password .c-notice { margin: 20px 0 0; }
-#change-password input[readonly] { background: #F1ECE2; color: var(--muted); }
+#change-password input[readonly] { background: #F2F2F2; color: var(--muted); }
 
 /* Signed in: the ways on, as one list. */
 .a-ways { list-style: none; margin: 20px 0 28px; padding: 0; border-top: 1px solid var(--line); }

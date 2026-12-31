@@ -5,7 +5,7 @@
    ========================================================================== */
 
 .join-main {
-  --join-paper: #FCFAF4;
+  --join-paper: #FAFAFA;
   --join-rule: #E6DFD3;
   --join-muted: #6B645C;
   --join-input-line: #D8D0C2;
@@ -262,7 +262,7 @@
 .join-field select:disabled {
   color: var(--join-muted);
   cursor: progress;
-  background: #F7F2E8;
+  background: #F6F6F6;
 }
 
 /* Other contact: platform first, then the account; phone platforms add a dial code. */

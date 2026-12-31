@@ -8,9 +8,9 @@
     --ink: #222222;
     --muted: #555555;
     --line: #DADADA;
-    --crimson: #BE0C15;
-    --oxblood: #A50E16;
-    --oxblood-dark: #7F0A10;
+    --crimson: #000000;
+    --oxblood: #111111;
+    --oxblood-dark: #000000;
     --ivory: #FFFFFF;
     --gold: #C8A24A;
     /* nature.com palette: grey boxes, blue buttons */
@@ -19,7 +19,7 @@
     --serif: "Palatino Linotype", Palatino, "Book Antiqua", Georgia, "Noto Serif SC", "Songti SC", SimSun, serif;
 }
 header{
-    background-color: #F7F2E8;
+    background-color: #FFFFFF;
     /* sticky：顶栏占住自己的位置（内容不会被挡住），滚动时又始终贴在最上面 */
     position: sticky;
     top: 0;
@@ -47,12 +47,13 @@ header{
     font-family: var(--serif);
 }
 .logo__mark{
-    height: 1.9em;
+    height: 22px;
     width: auto;
     flex: 0 0 auto;
 }
+/* The name is part of the picture now; the words stay for screen readers. */
 .logo__word{
-    line-height: 1;
+    position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%);
 }
 .nav_links{
     display: flex;
@@ -241,7 +242,7 @@ html{
     scroll-behavior:smooth;
     /* 兜底：页面比视口矮、或手机上 dvh 与真实可视高度有差时，底栏下面露出的那块
        也用底栏（=顶栏）的颜色，不会闪出一条白边 */
-    background-color: var(--paper-3, #F2ECE0);
+    background-color: var(--paper-3, #F2F2F2);
 }
 @media (prefers-reduced-motion: reduce){
     html{
@@ -405,7 +406,7 @@ header.nav-collapsed .nav-collapse svg{
         align-items:stretch;
         justify-content:flex-start;
         gap:0;
-        background:var(--paper-3, #F2ECE0);
+        background:var(--paper-3, #F2F2F2);
         border-bottom:2px solid var(--crimson);
         box-shadow:0 16px 28px rgba(28,25,23,.14);
         max-height:calc(100vh - 56px);
@@ -465,7 +466,7 @@ header.nav-collapsed .nav-collapse svg{
         letter-spacing: 0;
     }
     .logo__mark{
-        height: 1.25em;
+        height: 40px;
     }
     .nav-collapse{
         order: 2;

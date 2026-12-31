@@ -29,7 +29,7 @@ main.ab {
   --ab-line: #E3DACA;
   --ab-gold: #8F6C24;
   --ab-gold-light: #E7C98F;
-  --ab-ivory: #F7F1E6;
+  --ab-ivory: #F6F6F6;
   --ab-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
 }
 
@@ -86,7 +86,7 @@ main.ab {
   padding: clamp(56px, 8.5vw, 112px) 0 clamp(44px, 6vw, 80px);
   border-bottom: 1px solid var(--ab-line);
   background:
-    radial-gradient(85% 75% at 90% -5%, #F3E9D6 0%, rgba(243, 233, 214, 0) 62%),
+    radial-gradient(85% 75% at 90% -5%, #EEEEEE 0%, rgba(243, 233, 214, 0) 62%),
     var(--paper);
 }
 /* Paper grain, kept faint so it reads as texture and never as noise. */
@@ -205,7 +205,7 @@ main.ab {
   font-size: clamp(1.6rem, 3.5vw, 2.7rem);
   line-height: 1.28;
   letter-spacing: -.015em;
-  color: #FBF5EA;
+  color: #F8F8F8;
 }
 .ab-mission__grid {
   display: grid;
@@ -222,7 +222,7 @@ main.ab {
   line-height: 1.85;
   color: rgba(247, 241, 230, .84);
 }
-.ab-mission__body i { color: #FBF5EA; }
+.ab-mission__body i { color: #F8F8F8; }
 
 .ab-pull {
   margin: 0;
@@ -247,7 +247,7 @@ main.ab {
   font-size: clamp(1.75rem, 4.6vw, 3.9rem);
   line-height: 1.08;
   letter-spacing: -.025em;
-  color: #FBF5EA;
+  color: #F8F8F8;
 }
 .ab-creed i { color: var(--ab-gold-light); }
 
@@ -290,7 +290,7 @@ main.ab {
 }
 .ab-cta:hover,
 .ab-cta:focus-visible {
-  color: var(--oxblood-dark, #7F0A10);
+  color: var(--oxblood-dark, #000000);
   border-bottom-color: currentColor;
 }
 .ab-cta:hover span,
